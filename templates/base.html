@@ -10,101 +10,29 @@
   <link rel="icon" type="image/svg+xml" href="{% static 'brand/favicon.svg' %}">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'brand/app-icon-32.png' %}">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="{% static 'css/brand-tokens.css' %}" rel="stylesheet">
-  <link href="{% static 'css/app.css' %}?v=3" rel="stylesheet">
+  <link href="{% static 'css/brand-tokens.css' %}?v=2" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}?v=4" rel="stylesheet">
+  <script src="{% static 'js/navigation.js' %}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">{% translate "Skip to content" %}</a>
   <header class="site-header">
-  <nav class="navbar navbar-expand-md" aria-label="{% translate 'Main navigation' %}">
-    <div class="container">
+    <nav class="site-nav container" aria-label="{% translate 'Main navigation' %}">
       <a class="navbar-brand" href="{% url 'ideas:home' %}">
-        <picture class="brand-picture">
-          <source media="(max-width: 767.98px)" srcset="{% static 'brand/06_monogram.svg' %}">
-          <img class="brand-logo" src="{% static 'brand/02_compact_lockup.svg' %}" width="520" height="166" alt="UPM ideaHub">
-        </picture>
+        <img class="brand-logo" src="{% static 'brand/02_compact_lockup.svg' %}" width="520" height="166" alt="UPM ideaHub">
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
-              aria-controls="main-nav" aria-expanded="false" aria-label="{% translate 'Toggle navigation' %}">
-        <span class="navbar-toggler-icon"></span>
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        {% translate "Menu" %}
+        {% if unread_message_count or unread_notification_count %}
+          <span class="nav-unread-dot" aria-hidden="true"></span>
+          <span class="visually-hidden">{% translate "Unread activity" %}</span>
+        {% endif %}
       </button>
-      <div class="collapse navbar-collapse" id="main-nav">
-        <ul class="navbar-nav ms-auto">
-          {% block nav_links %}
-            {% if user.is_authenticated %}
-              {% if user.is_investor or user.is_student %}
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'accounts:student_discovery' %}"{% if request.resolver_match.view_name == 'accounts:student_discovery' %} aria-current="page"{% endif %}>{% translate "Students" %}</a>
-                </li>
-              {% endif %}
-              {% if user.is_student %}
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'ideas:collaborator_requests' %}"{% if request.resolver_match.view_name == 'ideas:collaborator_requests' %} aria-current="page"{% endif %}>{% translate "Collaborator requests" %}</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link nav-action" href="{% url 'ideas:publish' %}">{% translate "Publish an idea" %}</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'accounts:investor_discovery' %}"{% if request.resolver_match.view_name == 'accounts:investor_discovery' %} aria-current="page"{% endif %}>{% translate "Investors" %}</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'accounts:my_profile' %}">{% translate "My profile" %}</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'chat:list' %}"{% if request.resolver_match.namespace == 'chat' %} aria-current="page"{% endif %}>
-                    {% translate "Chats" %}
-                    {% if unread_message_count %}
-                      <span class="badge text-bg-primary" aria-label="{% blocktranslate with count=unread_message_count %}{{ count }} unread messages{% endblocktranslate %}">{{ unread_message_count }}</span>
-                    {% endif %}
-                  </a>
-                </li>
-              {% elif user.is_investor %}
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'accounts:my_investor_profile' %}">{% translate "My profile" %}</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'accounts:following' %}"{% if request.resolver_match.view_name == 'accounts:following' %} aria-current="page"{% endif %}>{% translate "Following" %}</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'chat:list' %}"{% if request.resolver_match.namespace == 'chat' %} aria-current="page"{% endif %}>
-                    {% translate "Chats" %}
-                    {% if unread_message_count %}
-                      <span class="badge text-bg-primary" aria-label="{% blocktranslate with count=unread_message_count %}{{ count }} unread messages{% endblocktranslate %}">{{ unread_message_count }}</span>
-                    {% endif %}
-                  </a>
-                </li>
-              {% endif %}
-              <li class="nav-item">
-                <a class="nav-link" href="{% url 'ideas:notifications' %}">
-                  {% translate "Notifications" %}
-                  {% if unread_notification_count %}
-                    <span class="badge text-bg-primary" aria-label="{% blocktranslate with count=unread_notification_count %}{{ count }} unread notifications{% endblocktranslate %}">
-                      {{ unread_notification_count }}
-                    </span>
-                  {% endif %}
-                </a>
-              </li>
-                <li class="nav-item">
-                  <span class="account-name">
-                    {% blocktranslate with name=user.name role=user.get_role_display %}{{ name }} ({{ role }}){% endblocktranslate %}
-                  </span>
-                </li>
-              <li class="nav-item">
-                <form method="post" action="{% url 'accounts:logout' %}">
-                  {% csrf_token %}
-                  <button type="submit" class="nav-link btn btn-link">{% translate "Log out" %}</button>
-                </form>
-              </li>
-            {% else %}
-              <li class="nav-item">
-                <a class="nav-link nav-action" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a>
-              </li>
-            {% endif %}
-          {% endblock %}
-        </ul>
-      </div>
-    </div>
-  </nav>
+      <ul class="site-nav-links" id="main-nav">
+        {% block nav_links %}{% include "includes/navigation.html" %}{% endblock %}
+      </ul>
+    </nav>
   </header>
 
   <main id="main-content" class="container app-main" tabindex="-1">
@@ -119,7 +47,7 @@
   <footer class="site-footer">
     <div class="container footer-content">
       <span class="footer-brand">UPM ideaHub</span>
-      <span>{% translate "Student ideas. Shared possibilities." %}</span>
+      <a href="{% url 'ideas:home' %}">{% translate "Explore ideas" %}</a>
     </div>
   </footer>
 

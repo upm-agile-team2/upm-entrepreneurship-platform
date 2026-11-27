@@ -27,7 +27,7 @@
     </div>
     {% with support_labels=idea.required_support_labels %}
       {% if idea.development_stage or support_labels %}
-        <div id="project-needs" class="d-flex flex-column gap-3 mt-4">
+        <div id="project-needs" class="project-needs">
           {% if idea.development_stage %}
             <div id="project-development-stage" class="d-flex flex-wrap align-items-center gap-2">
               <span class="small text-body-secondary">{% translate "Development stage" %}:</span>

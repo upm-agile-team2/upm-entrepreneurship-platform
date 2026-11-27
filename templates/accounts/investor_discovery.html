@@ -46,13 +46,16 @@
       <ul class="row g-4 list-unstyled mb-0">
         {% for profile in profiles %}
           <li class="col-12 col-md-6 col-xl-4">
-            <article class="card h-100 idea-card" aria-labelledby="investor-{{ profile.user_id }}">
+            <article class="card h-100 student-discovery-card" aria-labelledby="investor-{{ profile.user_id }}">
               <div class="card-body">
-                <h3 id="investor-{{ profile.user_id }}" class="card-title text-break">
-                  <a class="idea-author" href="{% url 'accounts:investor_profile_detail' profile.user_id %}">{{ profile.user.name }}</a>
-                </h3>
+                <div class="directory-identity">
+                  {% include "accounts/includes/profile_avatar.html" with person=profile.user only %}
+                  <h3 id="investor-{{ profile.user_id }}" class="student-discovery-name mb-0">
+                    <a class="stretched-link" href="{% url 'accounts:investor_profile_detail' profile.user_id %}">{{ profile.user.name }}</a>
+                  </h3>
+                </div>
                 {% if profile.bio %}
-                  <p class="text-break">{{ profile.bio|truncatechars:160 }}</p>
+                  <p class="student-discovery-bio">{{ profile.bio|truncatechars:160 }}</p>
                 {% endif %}
                 {% if profile.support_offers %}
                   <p class="small text-break"><strong>{% translate "Support offered" %}</strong><br>{{ profile.support_offers|truncatechars:100 }}</p>

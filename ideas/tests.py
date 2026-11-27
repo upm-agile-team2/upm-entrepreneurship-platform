@@ -2073,6 +2073,29 @@ class DiscoveryPageTemplateTests(TestCase):
             html=True,
         )
 
+    def test_cards_render_project_metadata_only_when_provided(self):
+        student = create_student()
+        Idea.objects.create(
+            title="Campus trials",
+            description="A project ready for campus trials.",
+            owner=student,
+            development_stage=Idea.DevelopmentStage.PROTOTYPE,
+            required_support=[Idea.SupportType.FUNDING, Idea.SupportType.MENTORING],
+        )
+        Idea.objects.create(
+            title="Older project",
+            description="A project published without stage or support details.",
+            owner=student,
+        )
+
+        response = self.client.get(reverse("ideas:home"))
+
+        self.assertContains(response, "Older project")
+        self.assertContains(response, 'data-stage="prototype"', count=1)
+        self.assertContains(response, "Prototype")
+        self.assertContains(response, "Support needed", count=1)
+        self.assertContains(response, "Funding, Mentoring")
+
     def test_card_truncates_long_descriptions(self):
         description = " ".join(f"word{i}" for i in range(40))
         Idea.objects.create(
@@ -2788,6 +2811,8 @@ class FeedbackFeatureTests(TestCase):
 
         center_response = self.client.get(reverse("ideas:notifications"))
         self.assertEqual(center_response.context["unread_notification_count"], 4)
+        self.assertContains(center_response, 'aria-label="4 unread notifications"')
+        self.assertContains(center_response, "Unread activity")
 
         response = self.client.post(reverse("ideas:mark-notifications-read"))
 

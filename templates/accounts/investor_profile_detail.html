@@ -5,10 +5,13 @@
 
 {% block content %}
   <section aria-labelledby="investor-profile-title">
-    <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-      <div class="profile-heading">
-        <p class="eyebrow">{% translate "Investor profile" %}</p>
-        <h1 id="investor-profile-title">{{ investor.name }}</h1>
+    <header class="profile-hero">
+      <div class="profile-identity">
+        {% include "accounts/includes/profile_avatar.html" with person=investor only %}
+        <div class="profile-heading">
+          <p class="eyebrow">{% translate "Investor profile" %}</p>
+          <h1 id="investor-profile-title">{{ investor.name }}</h1>
+        </div>
       </div>
       {% if is_own_profile and profile %}
         <a class="btn btn-primary" href="{% url 'accounts:edit_investor_profile' %}">{% translate "Edit profile" %}</a>
