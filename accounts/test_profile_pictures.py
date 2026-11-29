@@ -1,10 +1,11 @@
 from io import BytesIO
+import re
 from tempfile import TemporaryDirectory
 
 from PIL import Image
 
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.templatetags.static import static
 from django.urls import reverse
 
@@ -48,6 +49,52 @@ class AvatarUploadTests(TemporaryMediaTestCase):
             "avatar-investor@example.com", User.Role.INVESTOR, "Avatar Investor"
         )
         self.url = reverse("accounts:upload_avatar")
+
+    def assert_editor_avatar_upload_passes_csrf(self, user, editor_url, redirect_url):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(user)
+
+        editor_response = client.get(editor_url)
+        self.assertEqual(editor_response.status_code, 200)
+        page = editor_response.content.decode()
+        upload_form = re.search(
+            r'<form(?=[^>]*action="/accounts/profile/avatar/")[^>]*>(.*?)</form>',
+            page,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(upload_form)
+        csrf_input = re.search(
+            r'name="csrfmiddlewaretoken"\s+value="([^"]+)"', upload_form.group(1)
+        )
+        self.assertIsNotNone(csrf_input)
+
+        response = client.post(
+            self.url,
+            {
+                "csrfmiddlewaretoken": csrf_input.group(1),
+                "avatar": image_upload(f"{user.role}-csrf.png"),
+            },
+        )
+
+        self.assertNotEqual(response.status_code, 403)
+        self.assertRedirects(response, redirect_url)
+        user.refresh_from_db()
+        self.assertTrue(user.avatar.name.startswith("avatars/"))
+        self.assertTrue(user.avatar.storage.exists(user.avatar.name))
+
+    def test_student_editor_avatar_upload_passes_csrf(self):
+        self.assert_editor_avatar_upload_passes_csrf(
+            self.student,
+            reverse("accounts:student_profile"),
+            reverse("accounts:student_profile"),
+        )
+
+    def test_investor_editor_avatar_upload_passes_csrf(self):
+        self.assert_editor_avatar_upload_passes_csrf(
+            self.investor,
+            reverse("accounts:edit_investor_profile"),
+            reverse("accounts:my_investor_profile"),
+        )
 
     def test_student_and_investor_can_upload_valid_images(self):
         for user in (self.student, self.investor):
