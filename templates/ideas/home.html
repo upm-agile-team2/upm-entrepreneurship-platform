@@ -1,96 +1,92 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% translate "Discover ideas" %} | UPM ideaHub{% endblock %}
 
 {% block content %}
   <section class="home-hero" aria-labelledby="discovery-title">
+    <img class="home-hero-image" src="{% static 'brand/student-prototype.webp' %}" alt="" width="1250" height="833" fetchpriority="high">
     <div class="home-hero-copy">
       <h1 id="discovery-title">{% translate "Discover ideas" %}</h1>
-      <p class="page-intro">{% translate "Explore entrepreneurial ideas published by UPM students." %}</p>
-      <a class="btn home-hero-link" href="#idea-results">{% translate "Browse ideas" %} <span aria-hidden="true">&darr;</span></a>
-    </div>
-    <div class="home-hero-art" aria-hidden="true">
-      <span class="hero-orbit"></span>
-      <span class="hero-node hero-node-main"></span>
-      <span class="hero-node hero-node-mint"></span>
-      <span class="hero-node hero-node-gold"></span>
+      <p class="page-intro">{% translate "Explore what UPM students are building." %}</p>
     </div>
   </section>
 
-  <form id="idea-results" method="get" action="{% url 'ideas:home' %}" class="discovery-filter" tabindex="-1">
-    <div class="filter-field">
-      <label for="category" class="form-label">{% translate "Filter by category" %}</label>
-      <select id="category" name="category" class="form-select">
-        <option value="">{% translate "All categories" %}</option>
-        {% for category in categories %}
-          <option value="{{ category.pk }}"{% if selected_category == category %} selected{% endif %}>{{ category.name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    <div class="filter-actions">
-      <button type="submit" class="btn btn-primary">{% translate "Filter" %}</button>
-      <a href="{% url 'ideas:home' %}" class="btn btn-outline-secondary">{% translate "Clear filter" %}</a>
-    </div>
-  </form>
+  <section id="idea-results" aria-labelledby="idea-results-title">
+    <header class="section-heading idea-results-heading">
+      <div class="idea-results-label">
+        <h2 id="idea-results-title">{% translate "Published ideas" %}</h2>
+        <span class="section-caption">
+          {% blocktranslate count total=ideas|length %}{{ total }} idea{% plural %}{{ total }} ideas{% endblocktranslate %}
+        </span>
+      </div>
 
-  {% if ideas %}
-    <div class="section-heading">
-      <h2>{% translate "Published ideas" %}</h2>
-      <span class="section-caption">
-        {% blocktranslate count total=ideas|length %}{{ total }} idea{% plural %}{{ total }} ideas{% endblocktranslate %}
-      </span>
-    </div>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 idea-grid">
-      {% for idea in ideas %}
-        <div class="col">
-          <article class="card idea-card h-100">
-            <div class="card-body">
-              {% if idea.category or idea.development_stage %}
-                <div class="idea-card-top">
-                  {% if idea.category %}<span class="badge text-bg-secondary">{{ idea.category.name }}</span>{% endif %}
-                  {% if idea.development_stage %}
-                    <span class="idea-stage" data-stage="{{ idea.development_stage }}">
-                      <span class="visually-hidden">{% translate "Development stage:" %} </span>{{ idea.get_development_stage_display }}
-                    </span>
-                  {% endif %}
-                </div>
-              {% endif %}
-              <h3 class="card-title">
-                <a class="stretched-link" href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a>
-              </h3>
-              <p class="card-text">{{ idea.description|truncatewords:30|linebreaksbr }}</p>
-              {% with support_labels=idea.required_support_labels %}
-                {% if support_labels %}
-                  <p class="idea-card-support">
-                    <strong>{% translate "Support needed" %}</strong>
-                    <span>{{ support_labels|join:", " }}</span>
-                  </p>
+      <form method="get" action="{% url 'ideas:home' %}" class="idea-filter" aria-label="{% translate 'Filter published ideas' %}">
+        <label for="category" class="visually-hidden">{% translate "Filter by category" %}</label>
+        <select id="category" name="category" class="form-select">
+          <option value="">{% translate "All categories" %}</option>
+          {% for category in categories %}
+            <option value="{{ category.pk }}"{% if selected_category == category %} selected{% endif %}>{{ category.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">{% translate "Filter" %}</button>
+        {% if request.GET.category %}
+          <a href="{% url 'ideas:home' %}" class="btn btn-outline-secondary">{% translate "Clear filter" %}</a>
+        {% endif %}
+      </form>
+    </header>
+
+    {% if ideas %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 idea-grid">
+        {% for idea in ideas %}
+          <div class="col">
+            <article class="card idea-card h-100">
+              <div class="card-body">
+                {% if idea.category or idea.development_stage %}
+                  <div class="idea-card-top">
+                    {% if idea.category %}<span class="badge text-bg-secondary">{{ idea.category.name }}</span>{% endif %}
+                    {% if idea.development_stage %}
+                      <span class="idea-stage" data-stage="{{ idea.development_stage }}">
+                        <span class="visually-hidden">{% translate "Development stage:" %} </span>{{ idea.get_development_stage_display }}
+                      </span>
+                    {% endif %}
+                  </div>
                 {% endif %}
-              {% endwith %}
-              <div class="idea-card-footer">
-                <div class="idea-meta">
-                  {% if idea.owner.name %}<span class="idea-author">{{ idea.owner.name }}</span><span aria-hidden="true">&middot;</span>{% endif %}
-                  <time datetime="{{ idea.published_at|date:'c' }}">{{ idea.published_at|date:"M j, Y" }}</time>
+                <h3 class="card-title">
+                  <a class="stretched-link" href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a>
+                </h3>
+                <p class="card-text">{{ idea.description|truncatewords:30|linebreaksbr }}</p>
+                {% with support_labels=idea.required_support_labels %}
+                  {% if support_labels %}
+                    <p class="idea-card-support">
+                      {% blocktranslate with needs=support_labels|join:", "|lower %}Looking for <strong>{{ needs }}</strong>{% endblocktranslate %}
+                    </p>
+                  {% endif %}
+                {% endwith %}
+                <div class="idea-card-footer">
+                  <div class="idea-meta">
+                    {% if idea.owner.name %}<span class="idea-author">{{ idea.owner.name }}</span><span aria-hidden="true">&middot;</span>{% endif %}
+                    <time datetime="{{ idea.published_at|date:'c' }}">{{ idea.published_at|date:"M j, Y" }}</time>
+                  </div>
+                  <span class="idea-card-arrow" aria-hidden="true">{% include "includes/arrow_up_right.html" %}</span>
                 </div>
-                <span class="idea-card-arrow" aria-hidden="true">{% include "includes/arrow_up_right.html" %}</span>
               </div>
-            </div>
-          </article>
-        </div>
-      {% endfor %}
-    </div>
-  {% elif request.GET.category %}
-    <div class="empty-state">
-      <span class="empty-symbol" aria-hidden="true">{% include "includes/empty_ideas_icon.html" %}</span>
-      <h2>{% translate "Explore another category" %}</h2>
-      <p role="status">{% translate "No ideas were found in this category." %}</p>
-    </div>
-  {% else %}
-    <div class="empty-state">
-      <span class="empty-symbol" aria-hidden="true">{% include "includes/empty_ideas_icon.html" %}</span>
-      <h2>{% translate "Room for the next idea" %}</h2>
-      <p role="status">{% translate "No published ideas yet." %}</p>
-    </div>
-  {% endif %}
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    {% elif request.GET.category %}
+      <div class="empty-state">
+        <span class="empty-symbol" aria-hidden="true">{% include "includes/empty_ideas_icon.html" %}</span>
+        <h3>{% translate "Explore another category" %}</h3>
+        <p role="status">{% translate "No ideas were found in this category." %}</p>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-symbol" aria-hidden="true">{% include "includes/empty_ideas_icon.html" %}</span>
+        <h3>{% translate "Room for the next idea" %}</h3>
+        <p role="status">{% translate "No published ideas yet." %}</p>
+      </div>
+    {% endif %}
+  </section>
 {% endblock %}

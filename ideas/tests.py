@@ -2012,10 +2012,7 @@ class DiscoveryPageTemplateTests(TestCase):
         self.assertContains(response, 'name="category"')
         self.assertContains(response, 'role="status"')
         self.assertContains(response, "No published ideas yet.")
-        self.assertContains(
-            response,
-            '<a href="/" class="btn btn-outline-secondary">Clear filter</a>',
-        )
+        self.assertNotContains(response, "Clear filter")
 
     def test_invalid_category_shows_no_match_message(self):
         response = self.client.get(reverse("ideas:home"), {"category": "climate"})
@@ -2027,6 +2024,11 @@ class DiscoveryPageTemplateTests(TestCase):
 
         self.assertEqual(list(response.context["ideas"]), [])
         self.assertContains(response, "No ideas were found in this category.")
+        self.assertContains(
+            response,
+            '<a href="/" class="btn btn-outline-secondary">Clear filter</a>',
+            html=True,
+        )
 
     def test_every_category_is_offered_as_a_filter_option(self):
         category = Category.objects.create(name="Climate test")
@@ -2093,8 +2095,8 @@ class DiscoveryPageTemplateTests(TestCase):
         self.assertContains(response, "Older project")
         self.assertContains(response, 'data-stage="prototype"', count=1)
         self.assertContains(response, "Prototype")
-        self.assertContains(response, "Support needed", count=1)
-        self.assertContains(response, "Funding, Mentoring")
+        self.assertContains(response, "Looking for", count=1)
+        self.assertContains(response, "<strong>funding, mentoring</strong>", html=True)
 
     def test_card_truncates_long_descriptions(self):
         description = " ".join(f"word{i}" for i in range(40))
@@ -2577,6 +2579,8 @@ class FeedbackFeatureTests(TestCase):
         detail_response = self.client.get(self.detail_url)
         self.assertContains(detail_response, "Feedback Investor")
         self.assertContains(detail_response, "Consider validating the target audience.")
+        self.assertContains(detail_response, 'href="#feedback-composer"')
+        self.assertContains(detail_response, 'id="feedback-composer"', count=1)
         notification = Notification.objects.get()
         self.assertEqual(notification.recipient, self.owner)
         self.assertEqual(notification.feedback, feedback)
@@ -2587,6 +2591,7 @@ class FeedbackFeatureTests(TestCase):
 
         empty_response = self.client.get(self.detail_url)
         self.assertContains(empty_response, "No feedback yet")
+        self.assertNotContains(empty_response, 'href="#feedback-composer"')
 
         feedback = Feedback.objects.create(
             idea=self.idea,
@@ -3046,6 +3051,11 @@ class FeedbackFeatureTests(TestCase):
             author=self.investor,
             text="Please test this with students.",
         )
+        Feedback.objects.create(
+            idea=self.idea,
+            author=self.other_investor,
+            text="A separate suggestion.",
+        )
         self.client.force_login(self.owner)
 
         response = self.client.post(
@@ -3054,7 +3064,9 @@ class FeedbackFeatureTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Please enter a reply.")
+        self.assertContains(response, "Please enter a reply.", count=1)
+        self.assertContains(response, 'class="reply-composer" open', count=1)
+        self.assertContains(response, f'aria-describedby="reply-error-{feedback.pk}"')
         self.assertFalse(Reply.objects.exists())
         self.assertFalse(Notification.objects.exists())
 
@@ -3108,7 +3120,7 @@ class FeedbackFeatureTests(TestCase):
             idea=self.idea, author=self.investor, text="A suggestion."
         )
         reply = Reply.objects.create(
-            feedback=feedback, author=self.owner, text="A reply."
+            pk=feedback.pk, feedback=feedback, author=self.owner, text="A reply."
         )
         notification = Notification.objects.create(
             recipient=self.investor,
@@ -3122,6 +3134,11 @@ class FeedbackFeatureTests(TestCase):
         )
 
         self.assertRedirects(response, f"{self.detail_url}#reply-{reply.pk}")
+
+        self.client.force_login(self.owner)
+        owner_detail = self.client.get(self.detail_url)
+        self.assertContains(owner_detail, f'id="reply-{reply.pk}"', count=1)
+        self.assertContains(owner_detail, f'for="reply-text-{feedback.pk}"')
 
     def test_non_owner_cannot_reply_or_change_status(self):
         feedback = Feedback.objects.create(

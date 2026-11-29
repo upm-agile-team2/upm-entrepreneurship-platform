@@ -10,3 +10,13 @@
 ## 3. Integration
 
 - [x] 3.1 Run the Django suite and strict OpenSpec validation and review the change locally against the applicable Definition of Done checks.
+
+## 4. Homepage refinement
+
+- [x] 4.1 Add the editorial hero image and compact category controls. Verify the first card is visible sooner on a narrow screen and check filter, clear and empty states.
+- [x] 4.2 Clarify the idea card hierarchy and verify rendering with and without stage and support values. Run the Django suite and strict OpenSpec validation.
+
+## 5. Idea details and navigation
+
+- [x] 5.1 Position publishing next to the brand for students and group the account, Explore and Activity on the right. Verify desktop and mobile navigation by role and keyboard.
+- [x] 5.2 Redesign the project detail and feedback thread. Verify collaborator links, feedback permissions, reply validation and notification anchors on desktop and mobile. Run the Django suite and strict OpenSpec validation.
