@@ -17,7 +17,7 @@
             <article class="card h-100 profile-card" aria-labelledby="followed-student-{{ student.pk }}">
               <div class="card-body">
                 <div class="directory-identity">
-                  {% include "accounts/includes/profile_avatar.html" with person=student only %}
+                  {% include "accounts/includes/avatar.html" with avatar_user=student avatar_class="profile-avatar" avatar_size=48 decorative=True only %}
                   <h2 id="followed-student-{{ student.pk }}" class="profile-card-title mb-0">
                     <a href="{% url 'accounts:investor_profile' student.pk %}">{{ student.name }}</a>
                   </h2>

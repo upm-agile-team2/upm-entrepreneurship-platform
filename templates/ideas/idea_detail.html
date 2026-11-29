@@ -119,7 +119,7 @@
           <article id="feedback-{{ feedback.pk }}" class="feedback-item" aria-label="{% translate 'Feedback item' %}">
             <header class="feedback-byline">
               {% if feedback.author %}
-                {% include "accounts/includes/profile_avatar.html" with person=feedback.author only %}
+                {% include "accounts/includes/avatar.html" with avatar_user=feedback.author avatar_class="profile-avatar" avatar_size=34 decorative=True only %}
               {% endif %}
               <div class="feedback-meta">
                 <strong>

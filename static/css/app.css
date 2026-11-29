@@ -263,7 +263,7 @@ textarea.form-control { resize: vertical; min-height: 170px; line-height: 1.7; }
 .feedback-thread { display: grid; gap: 12px; }
 .feedback-item { min-width: 0; padding: clamp(14px, 2.5vw, 22px); border: 1px solid var(--app-border); border-radius: var(--radius-control); }
 .feedback-byline { display: flex; align-items: center; gap: 10px; }
-.feedback-byline .profile-avatar { width: 34px; border-radius: 50%; font-size: .875rem; }
+.feedback-byline .profile-avatar { --avatar-size: 34px; border-radius: 50%; }
 .feedback-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--app-muted); font-size: .82rem; }
 .feedback-meta strong { color: var(--app-ink); font-size: .9rem; overflow-wrap: anywhere; }
 .feedback-status { border-radius: var(--radius-pill); padding: 3px 8px; font-size: .75rem; font-weight: 650; }
@@ -299,9 +299,20 @@ textarea.form-control { resize: vertical; min-height: 170px; line-height: 1.7; }
   box-shadow: var(--shadow-subtle);
 }
 .profile-identity { display: flex; flex: 1 1 280px; align-items: center; gap: clamp(13px, 2.8vw, 24px); min-width: 0; }
-.profile-avatar { display: grid; flex: 0 0 auto; place-items: center; width: 46px; aspect-ratio: 1; border-radius: 14px; background: var(--app-soft); color: var(--app-blue-dark); font-weight: 750; font-size: 1.125rem; }
-.profile-hero .profile-avatar { width: clamp(54px, 9vw, 88px); border-radius: var(--app-radius); background: linear-gradient(150deg, #0072ce, #134f83); color: white; font-size: clamp(1.4rem, 4vw, 2.5rem); }
-.nav-account .profile-avatar { width: 34px; border-radius: 10px; font-size: .85rem; }
+.profile-avatar {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--avatar-size, 48px);
+  height: var(--avatar-size, 48px);
+  object-fit: cover;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-soft);
+}
+.profile-hero .profile-avatar { --avatar-size: clamp(58px, 9vw, 96px); border-radius: var(--app-radius); }
+.nav-account .profile-avatar { --avatar-size: 34px; border-radius: 10px; }
+.profile-avatar--large { --avatar-size: 112px; margin-bottom: 16px; }
+.avatar-upload-panel { padding: 20px; margin-bottom: 28px; border: 1px solid var(--app-border); border-radius: var(--app-radius); background: var(--app-canvas); }
 .profile-heading { min-width: 0; overflow-wrap: anywhere; }
 .profile-heading .eyebrow { margin-bottom: 4px; color: var(--app-blue-dark); }
 .profile-heading h1 { margin: 0; font-size: clamp(1.65rem, 4.8vw, 3rem); line-height: 1.12; }

@@ -7,7 +7,7 @@
     <li class="nav-account">
       <details class="nav-group" name="site-navigation">
         <summary class="nav-trigger">
-          {% include "accounts/includes/profile_avatar.html" with person=user only %}
+          {% include "accounts/includes/avatar.html" with avatar_user=user avatar_class="profile-avatar" avatar_size=34 decorative=True only %}
           <span class="account-name">{{ user.name }}</span>
         </summary>
         <ul class="nav-panel nav-panel-end">

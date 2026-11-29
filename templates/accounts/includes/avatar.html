@@ -1,0 +1,9 @@
+{% load i18n %}
+<img
+  class="{{ avatar_class }}"
+  src="{{ avatar_user.avatar_url }}"
+  alt="{% if not decorative %}{% blocktranslate with name=avatar_user.name %}Profile picture of {{ name }}{% endblocktranslate %}{% endif %}"
+  width="{{ avatar_size }}"
+  height="{{ avatar_size }}"
+  loading="lazy"
+>

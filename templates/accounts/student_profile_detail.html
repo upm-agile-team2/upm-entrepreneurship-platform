@@ -7,7 +7,7 @@
   <section aria-labelledby="profile-title">
     <header class="profile-hero">
       <div class="profile-identity">
-        {% include "accounts/includes/profile_avatar.html" with person=student only %}
+        {% include "accounts/includes/avatar.html" with avatar_user=student avatar_class="profile-avatar" avatar_size=96 decorative=True only %}
         <div class="profile-heading">
           <p class="eyebrow">{% translate "Student profile" %}</p>
           <h1 id="profile-title">{{ student.name }}</h1>
