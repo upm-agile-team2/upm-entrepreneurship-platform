@@ -1,15 +1,12 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n %}
 
 {% block title %}{% translate "Discover ideas" %} | UPM ideaHub{% endblock %}
 
 {% block content %}
   <section class="home-hero" aria-labelledby="discovery-title">
-    <img class="home-hero-image" src="{% static 'brand/student-prototype.webp' %}" alt="" width="1250" height="833" fetchpriority="high">
-    <div class="home-hero-copy">
-      <h1 id="discovery-title">{% translate "Discover ideas" %}</h1>
-      <p class="page-intro">{% translate "Explore what UPM students are building." %}</p>
-    </div>
+    <h1 id="discovery-title">{% translate "Discover ideas" %}</h1>
+    <p class="page-intro">{% translate "Explore what UPM students are building." %}</p>
   </section>
 
   <section id="idea-results" aria-labelledby="idea-results-title">

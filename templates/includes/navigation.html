@@ -4,31 +4,6 @@
     {% if user.is_student %}
       <li class="nav-lead"><a class="btn btn-primary nav-action" href="{% url 'ideas:publish' %}"{% if current_view == 'ideas:publish' %} aria-current="page"{% endif %}><span aria-hidden="true">+</span> {% translate "Publish an idea" %}</a></li>
     {% endif %}
-    <li class="nav-account">
-      <details class="nav-group" name="site-navigation">
-        <summary class="nav-trigger">
-          {% include "accounts/includes/avatar.html" with avatar_user=user avatar_class="profile-avatar" avatar_size=34 decorative=True only %}
-          <span class="account-name">{{ user.name }}</span>
-        </summary>
-        <ul class="nav-panel nav-panel-end">
-          <li class="nav-identity">
-            <strong>{{ user.name }}</strong>
-            <span>{{ user.get_role_display }}</span>
-          </li>
-          {% if user.is_student %}
-            <li><a class="nav-option" href="{% url 'accounts:my_profile' %}"{% if current_view == 'accounts:my_profile' %} aria-current="page"{% endif %}>{% translate "My profile" %}</a></li>
-          {% elif user.is_investor %}
-            <li><a class="nav-option" href="{% url 'accounts:my_investor_profile' %}"{% if current_view == 'accounts:my_investor_profile' %} aria-current="page"{% endif %}>{% translate "My profile" %}</a></li>
-          {% endif %}
-          <li>
-            <form method="post" action="{% url 'accounts:logout' %}">
-              {% csrf_token %}
-              <button type="submit" class="nav-option">{% translate "Log out" %}</button>
-            </form>
-          </li>
-        </ul>
-      </details>
-    </li>
     <li class="nav-explore">
       <details class="nav-group" name="site-navigation">
         <summary class="nav-trigger">{% translate "Explore" %}</summary>
@@ -79,8 +54,32 @@
         </ul>
       </details>
     </li>
+    <li class="nav-account">
+      <details class="nav-group" name="site-navigation">
+        <summary class="nav-trigger">
+          {% include "accounts/includes/avatar.html" with avatar_user=user avatar_class="profile-avatar" avatar_size=34 decorative=True only %}
+          <span class="account-name">{{ user.name }}</span>
+        </summary>
+        <ul class="nav-panel nav-panel-end">
+          <li class="nav-identity">
+            <strong>{{ user.name }}</strong>
+            <span>{{ user.get_role_display }}</span>
+          </li>
+          {% if user.is_student %}
+            <li><a class="nav-option" href="{% url 'accounts:my_profile' %}"{% if current_view == 'accounts:my_profile' %} aria-current="page"{% endif %}>{% translate "My profile" %}</a></li>
+          {% elif user.is_investor %}
+            <li><a class="nav-option" href="{% url 'accounts:my_investor_profile' %}"{% if current_view == 'accounts:my_investor_profile' %} aria-current="page"{% endif %}>{% translate "My profile" %}</a></li>
+          {% endif %}
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="nav-option">{% translate "Log out" %}</button>
+            </form>
+          </li>
+        </ul>
+      </details>
+    </li>
   {% else %}
-    <li class="nav-lead"><a class="nav-option" href="{% url 'ideas:home' %}"{% if current_view == 'ideas:home' %} aria-current="page"{% endif %}>{% translate "Ideas" %}</a></li>
     <li><a class="btn btn-primary nav-action" href="{% url 'accounts:login' %}"{% if current_view == 'accounts:login' %} aria-current="page"{% endif %}>{% translate "Log in" %}</a></li>
   {% endif %}
 {% endwith %}

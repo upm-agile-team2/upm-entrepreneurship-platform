@@ -13,10 +13,15 @@
 
 ## 4. Homepage refinement
 
-- [x] 4.1 Add the editorial hero image and compact category controls. Verify the first card is visible sooner on a narrow screen and check filter, clear and empty states.
+- [x] 4.1 Compact the homepage banner and category controls. Verify the first card is visible sooner on a narrow screen and check filter, clear and empty states.
 - [x] 4.2 Clarify the idea card hierarchy and verify rendering with and without stage and support values. Run the Django suite and strict OpenSpec validation.
 
 ## 5. Idea details and navigation
 
-- [x] 5.1 Position publishing next to the brand for students and group the account, Explore and Activity on the right. Verify desktop and mobile navigation by role and keyboard.
+- [x] 5.1 Position publishing next to the brand for students and group Explore, Activity and the account menu on the right. Verify desktop and mobile navigation by role and keyboard.
 - [x] 5.2 Redesign the project detail and feedback thread. Verify collaborator links, feedback permissions, reply validation and notification anchors on desktop and mobile. Run the Django suite and strict OpenSpec validation.
+
+## 6. Profile refinement
+
+- [x] 6.1 Integrate the profile picture component and reorganize the student and investor profiles. Verify uploaded photos and the default avatar, responsive profile layouts and the existing profile actions by role.
+- [x] 6.2 Run the Django suite and strict OpenSpec validation on the visual branch after integrating the profile picture changes.
