@@ -10,23 +10,8 @@
       <p class="page-intro">{% translate "Explore investors' experience and find people who can support your project." %}</p>
     </header>
 
-    <form method="get" action="{% url 'accounts:investor_discovery' %}" class="discovery-filter">
-      <div class="filter-field">
-        <label class="form-label" for="{{ filter_form.interest.id_for_label }}">{{ filter_form.interest.label }}</label>
-        {{ filter_form.interest }}
-        {% if filter_form.interest.errors %}
-          <div id="{{ filter_form.interest.auto_id }}_error" class="invalid-feedback" role="alert">
-            {% for error in filter_form.interest.errors %}<div>{{ error }}</div>{% endfor %}
-          </div>
-        {% endif %}
-      </div>
-      <div class="filter-actions">
-        <button type="submit" class="btn btn-primary">{% translate "Apply filter" %}</button>
-        {% if has_filter %}
-          <a class="btn btn-outline-secondary" href="{% url 'accounts:investor_discovery' %}">{% translate "Clear filter" %}</a>
-        {% endif %}
-      </div>
-    </form>
+    {% url 'accounts:investor_discovery' as filter_url %}
+    {% include "accounts/includes/discovery_filter.html" with field=filter_form.interest filter_url=filter_url has_filter=has_filter only %}
 
     <div class="section-heading">
       <h2>{% translate "Investor profiles" %}</h2>

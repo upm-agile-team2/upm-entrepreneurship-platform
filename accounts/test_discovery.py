@@ -151,6 +151,8 @@ class ProfileDiscoveryViewTests(ProfileDiscoveryData, TestCase):
                 response = self.client.get(self.url, {"skill": value})
                 self.assertContains(response, "Choose a skill from the list.")
                 self.assertContains(response, 'aria-invalid="true"')
+                self.assertContains(response, 'aria-describedby="id_skill_error"')
+                self.assertContains(response, 'id="id_skill_error"', count=1)
                 self.assertEqual(response.context["profiles"], [])
                 self.assertNotContains(response, self.alex.name)
 
@@ -171,7 +173,7 @@ class ProfileDiscoveryPresentationTests(ProfileDiscoveryData, TestCase):
     def test_filter_has_a_label_preserved_selection_count_and_clear_control(self):
         response = self.client.get(self.url, {"skill": self.python.pk})
         self.assertContains(response, 'for="id_skill"')
-        self.assertContains(response, 'aria-describedby="id_skill_helptext"')
+        self.assertNotContains(response, "Choose one skill to find matching students.")
         self.assertContains(response, f'value="{self.python.pk}" selected')
         self.assertContains(response, "1 profile")
         self.assertContains(response, "Clear filter")
@@ -224,6 +226,8 @@ class ProfileDiscoveryPresentationTests(ProfileDiscoveryData, TestCase):
         Skill.objects.all().delete()
         response = self.client.get(self.url)
         self.assertContains(response, "No skills are available to filter yet.")
+        self.assertContains(response, 'aria-describedby="id_skill_helptext"')
+        self.assertContains(response, 'id="id_skill_helptext"', count=1)
         self.assertContains(response, "All skills")
         self.assertEqual(response.context["profile_count"], 3)
 
