@@ -10,23 +10,8 @@
       <p class="page-intro">{% translate "Explore investors' experience and find people who can support your project." %}</p>
     </header>
 
-    <form method="get" action="{% url 'accounts:investor_discovery' %}" class="discovery-filter">
-      <div class="filter-field">
-        <label class="form-label" for="{{ filter_form.interest.id_for_label }}">{{ filter_form.interest.label }}</label>
-        {{ filter_form.interest }}
-        {% if filter_form.interest.errors %}
-          <div id="{{ filter_form.interest.auto_id }}_error" class="invalid-feedback" role="alert">
-            {% for error in filter_form.interest.errors %}<div>{{ error }}</div>{% endfor %}
-          </div>
-        {% endif %}
-      </div>
-      <div class="filter-actions">
-        <button type="submit" class="btn btn-primary">{% translate "Apply filter" %}</button>
-        {% if has_filter %}
-          <a class="btn btn-outline-secondary" href="{% url 'accounts:investor_discovery' %}">{% translate "Clear filter" %}</a>
-        {% endif %}
-      </div>
-    </form>
+    {% url 'accounts:investor_discovery' as filter_url %}
+    {% include "accounts/includes/discovery_filter.html" with field=filter_form.interest filter_url=filter_url has_filter=has_filter only %}
 
     <div class="section-heading">
       <h2>{% translate "Investor profiles" %}</h2>
@@ -46,13 +31,16 @@
       <ul class="row g-4 list-unstyled mb-0">
         {% for profile in profiles %}
           <li class="col-12 col-md-6 col-xl-4">
-            <article class="card h-100 idea-card" aria-labelledby="investor-{{ profile.user_id }}">
+            <article class="card h-100 student-discovery-card" aria-labelledby="investor-{{ profile.user_id }}">
               <div class="card-body">
-                <h3 id="investor-{{ profile.user_id }}" class="card-title text-break">
-                  <a class="idea-author" href="{% url 'accounts:investor_profile_detail' profile.user_id %}">{{ profile.user.name }}</a>
-                </h3>
+                <div class="directory-identity">
+                  {% include "accounts/includes/avatar.html" with avatar_user=profile.user avatar_class="profile-avatar" avatar_size=48 decorative=True only %}
+                  <h3 id="investor-{{ profile.user_id }}" class="student-discovery-name mb-0">
+                    <a class="stretched-link" href="{% url 'accounts:investor_profile_detail' profile.user_id %}">{{ profile.user.name }}</a>
+                  </h3>
+                </div>
                 {% if profile.bio %}
-                  <p class="text-break">{{ profile.bio|truncatechars:160 }}</p>
+                  <p class="student-discovery-bio">{{ profile.bio|truncatechars:160 }}</p>
                 {% endif %}
                 {% if profile.support_offers %}
                   <p class="small text-break"><strong>{% translate "Support offered" %}</strong><br>{{ profile.support_offers|truncatechars:100 }}</p>

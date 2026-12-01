@@ -4,8 +4,8 @@
 {% block title %}{% translate "Notifications" %} | UPM ideaHub{% endblock %}
 
 {% block content %}
-  <section class="detail-surface" aria-labelledby="notifications-heading">
-    <header class="section-heading">
+  <section class="detail-surface notification-center" aria-labelledby="notifications-heading">
+    <header class="section-heading notification-heading">
       <h1 id="notifications-heading">{% translate "Notifications" %}</h1>
       <div class="d-flex flex-wrap gap-2">
         <a
@@ -36,7 +36,7 @@
     </header>
 
     {% for notification in notification_items %}
-      <div class="d-flex align-items-center gap-3 border-bottom py-3">
+      <div class="notification-item{% if not notification.is_read %} notification-item-unread{% endif %}">
         <a
           href="{% url 'ideas:open-notification' notification.pk %}"
           class="flex-grow-1 text-decoration-none{% if not notification.is_read %} fw-semibold{% endif %}"

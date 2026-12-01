@@ -1,0 +1,26 @@
+{% load i18n %}
+
+<form method="get" action="{{ filter_url }}" class="discovery-filter">
+  <div class="filter-field">
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">{% translate "Apply filter" %}</button>
+    {% if has_filter %}
+      <a class="btn btn-outline-secondary" href="{{ filter_url }}">{% translate "Clear filter" %}</a>
+    {% endif %}
+  </div>
+  {% if field.errors or field.help_text %}
+    <div class="w-100">
+      {% if field.errors %}
+        <div id="{{ field.auto_id }}_error" class="invalid-feedback mt-0" role="alert">
+          {% for error in field.errors %}<div>{{ error }}</div>{% endfor %}
+        </div>
+      {% endif %}
+      {% if field.help_text %}
+        <p class="form-text my-0" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</form>

@@ -232,6 +232,7 @@ class ChatViewTests(TestCase):
 
     def test_conversation_list_contains_only_the_current_users_conversations(self):
         own, _ = get_or_create_conversation(self.student, self.investor)
+        Message.objects.create(conversation=own, sender=self.investor, text="New message")
         foreign, _ = get_or_create_conversation(self.other, User.objects.create_user(
             email="chat-view-foreign@example.com",
             name="Foreign Account",
@@ -243,6 +244,8 @@ class ChatViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(list(response.context["conversations"]), [own])
+        self.assertContains(response, 'aria-label="1 unread message"')
+        self.assertContains(response, "Unread activity")
         self.assertContains(response, self.investor.name)
         conversation_list_html = response.content.split(
             b'<nav class="chat-conversation-list"', 1
