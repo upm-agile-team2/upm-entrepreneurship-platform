@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "upm-platform.fullname" . }}-media
+  labels:
+    {{- include "upm-platform.labels" . | nindent 4 }}
+  annotations:
+    # Keep uploaded profile pictures when the release is uninstalled.
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - {{ .Values.media.persistence.accessMode }}
+  {{- with .Values.media.persistence.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.media.persistence.size }}

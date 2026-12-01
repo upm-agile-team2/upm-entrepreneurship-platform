@@ -1,0 +1,18 @@
+The UPM platform is being deployed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+Wait until the pods are ready:
+  kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }} -w
+
+{{- if and .Values.ingress.enabled .Values.ingress.host }}
+
+Open: {{ ternary "https" "http" .Values.ingress.tls.enabled }}://{{ .Values.ingress.host }}/
+{{- else }}
+
+Open it through a port-forward:
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "upm-platform.fullname" . }} 8000:{{ .Values.service.port }}
+  then browse http://localhost:8000/
+{{- end }}
+
+Load the demo ideas and create an admin account:
+  kubectl exec -n {{ .Release.Namespace }} deploy/{{ include "upm-platform.fullname" . }} -- python manage.py seed_demo_ideas
+  kubectl exec -it -n {{ .Release.Namespace }} deploy/{{ include "upm-platform.fullname" . }} -- python manage.py createsuperuser
