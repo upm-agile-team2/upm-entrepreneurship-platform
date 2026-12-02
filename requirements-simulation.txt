@@ -1,0 +1,3 @@
+# Local user simulation only (python -m simulation). Not needed by the site, the tests or the deployment.
+-r requirements.txt
+crewai[anthropic,google-genai]==1.15.47
