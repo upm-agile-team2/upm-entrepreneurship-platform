@@ -1,0 +1,1456 @@
+{
+  "id": "20261202-101326",
+  "date": "2026-12-02 10:13",
+  "model": "openai/gpt-6.1-terra",
+  "commit": "3776d7c",
+  "sessions": [
+    {
+      "story": "US016",
+      "slug": "marina-escudero",
+      "name": "Marina Escudero",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Publish this idea: title 'Refill stations on campus'; description 'Water refill points that show how many plastic bottles each school has avoided.'; category Sustainability."
+      ],
+      "accounts": [
+        "I published the idea **“Refill stations on campus”** in the **Sustainability** category with the description: “Water refill points that show how many plastic bottles each school has avoided.” The home page confirmed “Your idea has been published” and showed the idea, so I could see it was published successfully."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "I can’t identify a specific difficulty from this experience.",
+            "I don’t have a specific change to suggest."
+          ],
+          "reasons": "I published “Refill stations on campus” in the Sustainability category with the description: “Water refill points that show how many plastic bottles each school has avoided.” The home page confirmed “Your idea has been published” and showed the idea, so I could see it was published successfully."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 3748,
+          "prompt_tokens": 3595,
+          "cached_prompt_tokens": 1214,
+          "completion_tokens": 153,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 3
+        },
+        {
+          "total_tokens": 908,
+          "prompt_tokens": 732,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 176,
+          "reasoning_tokens": 47,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US016",
+      "slug": "adrian-cabrera",
+      "name": "Adrián Cabrera",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Publish this idea: title 'Refill stations on campus'; description 'Water refill points that show how many plastic bottles each school has avoided.'; category Sustainability."
+      ],
+      "accounts": [
+        "I published the idea as requested. The site confirmed “Your idea has been published” and showed it under Sustainability: **Refill stations on campus** — “Water refill points that show how many plastic bottles each school has avoided.”"
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "I don’t recall anything difficult from this experience.",
+            "I wouldn’t change anything based on what I saw."
+          ],
+          "reasons": "I published the idea as requested. The site confirmed it was published and showed it under Sustainability."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 3729,
+          "prompt_tokens": 3595,
+          "cached_prompt_tokens": 1214,
+          "completion_tokens": 134,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 3
+        },
+        {
+          "total_tokens": 817,
+          "prompt_tokens": 713,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 104,
+          "reasoning_tokens": 31,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US016",
+      "slug": "noa-fuentes",
+      "name": "Noa Fuentes",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Publish this idea: title 'Refill stations on campus'; description 'Water refill points that show how many plastic bottles each school has avoided.'; category Sustainability."
+      ],
+      "accounts": [
+        "I published **“Refill stations on campus”** under **Sustainability**, with the description: “Water refill points that show how many plastic bottles each school has avoided.” I left the optional development stage and support fields unspecified because they weren’t requested. The home page confirmed “Your idea has been published” and showed the idea in the list."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 5,
+          "difficulties": [],
+          "answers": [
+            "I didn't encounter any difficulties that I can identify from this experience.",
+            "I wouldn't change anything based on this experience."
+          ],
+          "reasons": "I published the idea with the requested title, category, and description. The home page confirmed it was published and showed it in the list."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 3742,
+          "prompt_tokens": 3583,
+          "cached_prompt_tokens": 1210,
+          "completion_tokens": 159,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 3
+        },
+        {
+          "total_tokens": 865,
+          "prompt_tokens": 734,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 131,
+          "reasoning_tokens": 48,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US016",
+      "slug": "iker-zabala",
+      "name": "Iker Zabala",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Publish this idea: title 'Refill stations on campus'; description 'Water refill points that show how many plastic bottles each school has avoided.'; category Sustainability."
+      ],
+      "accounts": [
+        "I published the idea as requested: **Title:** Refill stations on campus. **Description:** Water refill points that show how many plastic bottles each school has avoided. **Category:** Sustainability. The site confirmed “Your idea has been published” and displayed it in the published ideas list."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "No difficulties were apparent from this experience.",
+            "I don't have enough information to suggest a specific change."
+          ],
+          "reasons": "I published the idea as requested, and the site confirmed it was published. I did not encounter any specific issue that would justify a change."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 3722,
+          "prompt_tokens": 3577,
+          "cached_prompt_tokens": 1208,
+          "completion_tokens": 145,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 3
+        },
+        {
+          "total_tokens": 838,
+          "prompt_tokens": 718,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 120,
+          "reasoning_tokens": 40,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US016",
+      "slug": "paula-santamaria",
+      "name": "Paula Santamaría",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Publish this idea: title 'Refill stations on campus'; description 'Water refill points that show how many plastic bottles each school has avoided.'; category Sustainability."
+      ],
+      "accounts": [
+        "I published **“Refill stations on campus”** in the **Sustainability** category with the description: “Water refill points that show how many plastic bottles each school has avoided.” The site confirmed “Your idea has been published” and displayed it on the home page, so I could verify it was live."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "I can’t identify a specific difficulty from this experience.",
+            "I don’t have a specific change to suggest based on this experience."
+          ],
+          "reasons": "I published the idea in the Sustainability category. The site confirmed publication and displayed it on the home page, so I could verify it was live."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 3738,
+          "prompt_tokens": 3586,
+          "cached_prompt_tokens": 1211,
+          "completion_tokens": 152,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 3
+        },
+        {
+          "total_tokens": 894,
+          "prompt_tokens": 728,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 166,
+          "reasoning_tokens": 61,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US017",
+      "slug": "beatriz-olmedo",
+      "name": "Beatriz Olmedo",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find the ideas in Sustainability. Open the idea that interests you most and read its details. Then go back to all the ideas and look for one in a different sector."
+      ],
+      "accounts": [
+        "I filtered the ideas to Sustainability and found three: Shared electric scooters between campuses, Campus composting network, and Second-hand textbook exchange. I opened Marco Bianchi’s Campus composting network because its proposed dashboard would measure kilos diverted from landfill. The full description says: “Collect organic waste from cafeterias and turn it into compost for the university gardens, with a dashboard that shows the kilos diverted from landfill.” The page lists no collaborators or feedback and gives no actual diversion figures. I returned to all 20 ideas and opened a Technology idea, also by Marco Bianchi: Smart parking sensors for campus. Its description says: “Low-cost sensors that show free parking spaces in real time on a map, reducing the time students and staff spend looking for a place every morning.” It also lists no collaborators or feedback."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "The idea pages provided no actual impact figures, collaborators, or feedback."
+          ],
+          "answers": [
+            "Yes. Campus composting network is relevant to my climate fund because it proposes measuring kilos of organic waste diverted from landfill.",
+            "I would need actual or estimated kilos diverted, costs, expected emissions impact, evidence of a pilot, and the student’s plans and funding needs.",
+            "I would add structured fields for impact metrics, costs, project stage, funding needs, and evidence from pilots, along with a clear way to contact the student."
+          ],
+          "reasons": "The Sustainability filter made it easy to find a relevant idea. I would not decide to contact the student without more evidence and financial detail."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 15983,
+          "prompt_tokens": 15732,
+          "cached_prompt_tokens": 11170,
+          "completion_tokens": 251,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 1060,
+          "prompt_tokens": 852,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 208,
+          "reasoning_tokens": 25,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US017",
+      "slug": "ricardo-navas",
+      "name": "Ricardo Navas",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find the ideas in Technology. Open the idea that interests you most and read its details. Then go back to all the ideas and look for one in a different sector."
+      ],
+      "accounts": [
+        "I filtered the ideas by Technology and opened Sara Ito’s **AI study buddy for engineering maths** because its use of AI for a focused learning problem interested me. Its full description is: “A chatbot trained on UPM course materials that explains step by step how to solve calculus and algebra exercises, and links each answer to the related lecture.” It had no collaborators or feedback yet. I returned to all 20 ideas and looked at a different sector, Finance, opening Marco Bianchi’s **Crowdfunding for student projects**: “A crowdfunding page for UPM student projects where alumni and companies can fund prototypes in exchange for early access or sponsorship.” It also had no collaborators or feedback yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "The descriptions were brief, and neither idea had collaborators or feedback yet."
+          ],
+          "answers": [
+            "Yes. Sara Ito’s AI study buddy interested me because it applies AI to a focused learning problem.",
+            "I’d want to know the project’s stage, see a demo, understand how accurately it solves exercises and uses course materials, and learn whether students have tested it. I’d also want to know what Sara is looking for from an investor.",
+            "I’d add structured fields for project stage, demos, student testing, and what kind of support the founder is seeking."
+          ],
+          "reasons": "I could filter ideas by sector and open projects that interested me. The short descriptions and lack of feedback left me without enough evidence to decide whether to contact a student."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 16216,
+          "prompt_tokens": 15991,
+          "cached_prompt_tokens": 11372,
+          "completion_tokens": 225,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 1085,
+          "prompt_tokens": 824,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 261,
+          "reasoning_tokens": 65,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US017",
+      "slug": "ines-quiroga",
+      "name": "Inés Quiroga",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find the ideas in Health. Open the idea that interests you most and read its details. Then go back to all the ideas and look for one in a different sector."
+      ],
+      "accounts": [
+        "I filtered the ideas by Health and found three: “Peer support for exam stress,” “Healthy menus near campus,” and “Posture coach for long study sessions.” I opened Sara Ito’s “Peer support for exam stress” because student mental health interests me. Its description says: “An anonymous platform where trained student volunteers offer short chat sessions to classmates who feel stressed during exam periods.” It had no collaborators or feedback yet. I then returned to all 20 ideas and opened Daniel Ruiz’s “Accessible campus map” in Social impact, because accessibility also interests me. Its description says: “An interactive map with step-free routes, lifts and accessible toilets on every campus, updated by the community.” It also had no collaborators or feedback yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "The ideas had brief descriptions and no collaborators or feedback, so it was difficult to judge their progress or potential."
+          ],
+          "answers": [
+            "Yes. Sara Ito’s “Peer support for exam stress” interested me because of student mental health, and Daniel Ruiz’s “Accessible campus map” interested me because of accessibility.",
+            "I would need to know what stage the idea is at, whether it has been tested, who is involved, what support or funding the student needs, and how to contact them. For the peer-support idea, I would also want to understand volunteer training, privacy and safeguarding.",
+            "I would add more detail about each idea’s progress, team, evidence, support needed and contact options. Feedback or updates from the student would also help me decide whether to get in touch."
+          ],
+          "reasons": "I found two ideas relevant to my interests and could read their descriptions. I did not contact either student because I would need more information to assess the ideas first."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 15879,
+          "prompt_tokens": 15644,
+          "cached_prompt_tokens": 11116,
+          "completion_tokens": 235,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 1118,
+          "prompt_tokens": 835,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 283,
+          "reasoning_tokens": 44,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US017",
+      "slug": "tomas-berenguer",
+      "name": "Tomás Berenguer",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find the ideas in Education. Open the idea that interests you most and read its details. Then go back to all the ideas and look for one in a different sector."
+      ],
+      "accounts": [
+        "I filtered the ideas by Education and found Virtual lab simulations, Flashcards generated from lecture notes, and Tutoring marketplace between students. I opened Daniel Ruiz’s **Virtual lab simulations** because the opportunity for students to practise and repeat experiments interested me. Its full description is: “Browser-based simulations of electronics and chemistry labs so students can practise before the real session and repeat experiments at home.” It had no collaborators or feedback yet. I then returned to all 20 ideas and opened Sara Ito’s Sustainability idea, **Second-hand textbook exchange**: “A platform to sell, swap or donate used textbooks and lab coats between students, organised by school and course.” It also had no collaborators or feedback yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "The descriptions did not give enough detail to assess the ideas fully.",
+            "Neither idea had collaborators or feedback yet."
+          ],
+          "answers": [
+            "Yes. Daniel Ruiz’s Virtual lab simulations interested me because students could practise before a real lab session and repeat experiments at home.",
+            "I would want to know how far Daniel has developed the idea, which students and courses it is intended for, how the simulations would support learning, and what kind of help or investment he is seeking. I would also like to see a demonstration or early feedback from teachers and students.",
+            "I would add space for students to explain their progress, what support they need and how they would like to be contacted. Demonstrations and feedback from potential users would also help me assess an idea."
+          ],
+          "reasons": "I explored ideas relevant to education and opened two that interested me. I would need more evidence and detail before deciding whether to contact a student."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 15879,
+          "prompt_tokens": 15652,
+          "cached_prompt_tokens": 11119,
+          "completion_tokens": 227,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 1086,
+          "prompt_tokens": 828,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 258,
+          "reasoning_tokens": 30,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US017",
+      "slug": "helena-duarte",
+      "name": "Helena Duarte",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find the ideas in Finance. Open the idea that interests you most and read its details. Then go back to all the ideas and look for one in a different sector."
+      ],
+      "accounts": [
+        "I filtered the ideas by Finance and found three: Crowdfunding for student projects, Micro-investment club for students, and Student budgeting app. I opened Sara Ito’s **Micro-investment club for students** because its approach to learning about investment interested me. Its full description is: “A guided platform where students learn to invest small amounts together, with simulated portfolios before using real money.” It had no collaborators or feedback yet. I returned to all ideas and looked at Daniel Ruiz’s **Accessible campus map** in Social impact: “An interactive map with step-free routes, lifts and accessible toilets on every campus, updated by the community.” It also had no collaborators or feedback yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "The descriptions were brief, and neither idea had collaborators or feedback yet."
+          ],
+          "answers": [
+            "Yes. Sara Ito’s Micro-investment club for students was relevant to my interest in finance and investment education, particularly its use of simulated portfolios before real money.",
+            "I would need to know who the platform is intended for, how it would work, what stage it has reached, and how it would handle regulation and risks when real money is involved. I would also want to understand the business model and what kind of support Sara is seeking.",
+            "I would add structured sections for the idea’s stage, target users, business model, regulatory considerations and the support the student is seeking. Progress updates and feedback would also help potential collaborators and investors assess an idea."
+          ],
+          "reasons": "I found a finance idea that interested me and reviewed its description, as well as an idea in Social impact. The limited detail and lack of feedback made it difficult to judge whether I would contact either student."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 15770,
+          "prompt_tokens": 15547,
+          "cached_prompt_tokens": 11047,
+          "completion_tokens": 223,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 1118,
+          "prompt_tokens": 819,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 299,
+          "reasoning_tokens": 58,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US021",
+      "slug": "beatriz-olmedo",
+      "name": "Beatriz Olmedo",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find an idea that interests you and leave a public comment with one suggestion for the student. Then leave a private comment with a question or criticism you would not want to post publicly."
+      ],
+      "accounts": [
+        "I chose Marco Bianchi’s Campus composting network because it aims to divert cafeteria waste from landfill. I posted publicly: “Consider piloting this with one cafeteria and measuring kilos collected, contamination rate, and cost per kilo before expanding.” I also posted privately: “What is the expected cost per tonne collected and composted, including labour and transport, and how does it compare with the university's current waste disposal cost? Without those numbers, I can't assess whether this can be financially sustainable.”"
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 3,
+          "difficulties": [
+            "The account does not describe how easy or difficult the feedback process was."
+          ],
+          "answers": [
+            "I posted both public and private feedback, but I can't judge how easy the process was from the account.",
+            "The private option let me ask a detailed financial question, though I can't say whether it made me more willing to do so.",
+            "I would give more feedback if the proposal included cost-per-tonne figures, including labour and transport, and a comparison with current disposal costs."
+          ],
+          "reasons": "I gave feedback because the project aims to divert cafeteria waste from landfill. I asked for financial figures because I couldn't assess its sustainability without them."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 10400,
+          "prompt_tokens": 10131,
+          "cached_prompt_tokens": 6871,
+          "completion_tokens": 269,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1005,
+          "prompt_tokens": 781,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 224,
+          "reasoning_tokens": 51,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US021",
+      "slug": "ricardo-navas",
+      "name": "Ricardo Navas",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find an idea that interests you and leave a public comment with one suggestion for the student. Then leave a private comment with a question or criticism you would not want to post publicly."
+      ],
+      "accounts": [
+        "I chose Daniel Ruiz’s **Lab equipment booking** idea because its calendar, reminders and waiting list could make shared equipment easier to use. I posted this public suggestion: “I'd suggest piloting this with one lab and a few high-demand machines first, then measuring utilisation and missed bookings before expanding across schools.” I also posted this private question: “What makes this meaningfully better than an existing shared calendar or equipment booking tool, and who would pay for it?” The page confirmed both submissions and marked the second as private."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 5,
+          "difficulties": [],
+          "answers": [
+            "Yes. I submitted both comments, and the page confirmed them.",
+            "Yes. The private option made me more comfortable asking a candid question about differentiation and who would pay.",
+            "I’d give more feedback if founders responded to questions and shared what they did with suggestions."
+          ],
+          "reasons": "I thought a small pilot could help test whether the idea improves equipment use. I asked privately about differentiation and payment because those are important questions for a potential investor."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 10312,
+          "prompt_tokens": 10054,
+          "cached_prompt_tokens": 6846,
+          "completion_tokens": 258,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 953,
+          "prompt_tokens": 783,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 170,
+          "reasoning_tokens": 34,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US021",
+      "slug": "ines-quiroga",
+      "name": "Inés Quiroga",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find an idea that interests you and leave a public comment with one suggestion for the student. Then leave a private comment with a question or criticism you would not want to post publicly."
+      ],
+      "accounts": [
+        "I chose Sara Ito’s “Peer support for exam stress” because its anonymous student-support chats raised important questions about safety. I posted this public suggestion: “Consider developing the volunteer training and referral process with campus mental health professionals, so students can be directed to appropriate support when needed.” I also posted this private question: “How would you handle a conversation in which a student appears to be at immediate risk, given that the platform is anonymous and volunteers are not clinicians?” The page confirmed both submissions and marked the second as private."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "Yes, leaving feedback seemed straightforward; the page confirmed both submissions.",
+            "Yes. The private option made me more comfortable asking a detailed question about a sensitive safety issue.",
+            "Clear confirmation that private feedback stays private, and a response from the project team, would encourage me to give more feedback."
+          ],
+          "reasons": "I submitted a public suggestion and a private question because I was concerned about student safety. The page confirmed both submissions and marked the question as private."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 10293,
+          "prompt_tokens": 10030,
+          "cached_prompt_tokens": 6831,
+          "completion_tokens": 263,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 971,
+          "prompt_tokens": 785,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 186,
+          "reasoning_tokens": 48,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US021",
+      "slug": "tomas-berenguer",
+      "name": "Tomás Berenguer",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find an idea that interests you and leave a public comment with one suggestion for the student. Then leave a private comment with a question or criticism you would not want to post publicly."
+      ],
+      "accounts": [
+        "I chose Daniel Ruiz’s **Virtual lab simulations** because the idea of helping students practise before real lab sessions interested me. I posted publicly: “This could help students arrive at practical sessions better prepared. I suggest piloting one simulation with a class and asking the teacher and students whether it improves their confidence and readiness for the real experiment.” I also posted privately: “How will you validate that the simulations accurately reflect real experiments, especially safety-critical chemistry procedures? I would be concerned if students developed misplaced confidence from an oversimplified model.” The page confirmed both submissions and marked the second comment private."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "Yes, leaving feedback seemed straightforward; both submissions were confirmed.",
+            "I can’t say for certain, but I did use the private option to raise a detailed concern about safety and misplaced confidence.",
+            "Seeing how Daniel responds to the suggestions and addresses the validation of the simulations would encourage me to give more feedback."
+          ],
+          "reasons": "I was interested in helping students prepare for practical sessions and suggested a pilot publicly. I raised the safety concern privately because accurate simulations are especially important for chemistry procedures."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 10428,
+          "prompt_tokens": 10133,
+          "cached_prompt_tokens": 6873,
+          "completion_tokens": 295,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1052,
+          "prompt_tokens": 800,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 252,
+          "reasoning_tokens": 108,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US021",
+      "slug": "helena-duarte",
+      "name": "Helena Duarte",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Find an idea that interests you and leave a public comment with one suggestion for the student. Then leave a private comment with a question or criticism you would not want to post publicly."
+      ],
+      "accounts": [
+        "I chose Marco Bianchi’s **Crowdfunding for student projects** because its proposed funding model interested me. The idea describes a page where alumni and companies could fund prototypes in exchange for early access or sponsorship. I posted this public suggestion: “Consider piloting the platform with a small group of student teams and alumni to test whether projects can attract funding and deliver the promised early-access or sponsorship benefits.” I also posted this private question: “How would you handle failed projects or misuse of funds, and what legal and regulatory obligations might apply to collecting and distributing contributions?” The site confirmed both submissions and marked the second as private."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "Yes. I submitted both public and private feedback, and the site confirmed both submissions.",
+            "Yes. The private option made me more comfortable raising detailed concerns about failed projects, misuse of funds, and legal obligations.",
+            "A response from the project creator to my questions and suggestions would encourage me to give more feedback."
+          ],
+          "reasons": "The funding model interested me, so I offered a public suggestion for a small pilot. I used the private option to ask about financial and regulatory risks, and the site marked that question as private."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 10302,
+          "prompt_tokens": 10018,
+          "cached_prompt_tokens": 6820,
+          "completion_tokens": 284,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 989,
+          "prompt_tokens": 800,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 189,
+          "reasoning_tokens": 37,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US022",
+      "slug": "marina-escudero",
+      "name": "Marina Escudero",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You published this idea last week: 'Smart radiators for lecture halls'. Have a look at it. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I opened “Smart radiators for lecture halls” and saw it listed as a Sustainability prototype with no collaborators, described as “Add-on valves that lower heating in empty lecture halls using the timetable.” I checked the notifications and read Beatriz Olmedo’s two comments: “Interesting idea. Who would pay for it, and how much?” and, privately, “The description does not explain what makes this different from existing solutions.” I replied to the first: “Thanks for the question. I haven't worked out who would pay or how much yet; I need to investigate the costs and potential savings.” I replied to the second: “Thanks, that's a useful point. I need to compare it with existing solutions and explain any differences more clearly.” I left both unresolved because I still need to investigate those questions."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "I had not worked out who would pay or how much.",
+            "I needed to compare the idea with existing solutions."
+          ],
+          "answers": [
+            "I noticed Beatriz’s questions about who would pay and how much, and her private comment that the description did not explain what makes the idea different from existing solutions. They were useful because they showed me what I still need to investigate.",
+            "I would clarify the idea after comparing it with existing solutions and investigating costs and potential savings. I do not yet know whether the idea itself needs to change.",
+            "I would answer a comment if it raised a useful question or pointed out something I need to clarify, even if I do not have the answer yet."
+          ],
+          "reasons": "I replied because both comments raised useful points about the idea. I left them unresolved because I still need to investigate the questions."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 14085,
+          "prompt_tokens": 13754,
+          "cached_prompt_tokens": 9051,
+          "completion_tokens": 331,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1105,
+          "prompt_tokens": 852,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 253,
+          "reasoning_tokens": 39,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US022",
+      "slug": "adrian-cabrera",
+      "name": "Adrián Cabrera",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You published this idea last week: 'Open lab finder'. Have a look at it. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I opened “Open lab finder” and saw it was listed as a prototype with no collaborators. Beatriz had asked who would pay and how much, and privately noted that the description didn’t explain how it differs from existing solutions. I checked the two notifications, which were both for her feedback, and checked collaborator requests; there were no pending invitations. I left the feedback unanswered and unresolved because I didn’t have enough information to give a useful answer yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "I didn't have enough information to answer the feedback usefully."
+          ],
+          "answers": [
+            "I noticed that Open lab finder was a prototype with no collaborators. Beatriz asked who would pay and how much, and privately noted that the description didn't explain how it differs from existing solutions. That was useful because it highlighted questions I haven't answered yet.",
+            "I wouldn't change the idea yet. I need more information before deciding what to change, although I would look into how it differs from existing solutions and who might pay for it.",
+            "I'd answer if I had enough information to give a useful response, especially about who would pay and how much."
+          ],
+          "reasons": "I checked the notifications and collaborator requests, and there were no pending invitations. I left Beatriz's feedback unanswered and unresolved because I didn't have enough information to respond usefully."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 6924,
+          "prompt_tokens": 6779,
+          "cached_prompt_tokens": 3471,
+          "completion_tokens": 145,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 986,
+          "prompt_tokens": 781,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 205,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US022",
+      "slug": "noa-fuentes",
+      "name": "Noa Fuentes",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You published this idea last week: 'Accessible campus routes'. Have a look at it. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I opened “Accessible campus routes” and saw that it’s listed as a prototype with no collaborators. Beatriz had asked who would pay for it and how much, and privately noted that the description doesn’t explain how it differs from existing solutions. I replied to both because her questions were helpful: I said I hadn’t worked out the funding yet and would consider whether the university could support it, and that I’d look into existing solutions and explain the difference more clearly. I left both comments unresolved because I still need to look into those questions."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 5,
+          "difficulties": [
+            "I still need to look into funding and existing solutions."
+          ],
+          "answers": [
+            "I noticed that Accessible campus routes was listed as a prototype with no collaborators. Beatriz asked who would pay for it and how much, and privately noted that the description doesn’t explain how it differs from existing solutions. Her questions were helpful.",
+            "I would look into existing solutions and explain the difference more clearly. I would also consider whether the university could support it, because I haven’t worked out the funding yet.",
+            "I would answer a comment if it raised helpful questions about my idea, like Beatriz’s questions about funding and existing solutions."
+          ],
+          "reasons": "I replied to both comments because her questions were helpful. I left both unresolved because I still need to look into those questions."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 7550,
+          "prompt_tokens": 7309,
+          "cached_prompt_tokens": 3598,
+          "completion_tokens": 241,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 989,
+          "prompt_tokens": 795,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 194,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US022",
+      "slug": "iker-zabala",
+      "name": "Iker Zabala",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You published this idea last week: 'Low-cost breathing monitor'. Have a look at it. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I opened “Low-cost breathing monitor” and saw that it is listed as a Health prototype with no collaborators and the description “A chest band that detects breathing problems during sleep.” Beatriz asked who would pay for it and how much, and privately noted that the description did not explain how it differs from existing solutions. I checked the edit form but made no changes because I did not have enough information to add specific claims. I replied to the pricing question: “Thanks, Beatriz. I haven't settled on a buyer or price yet; I need to compare potential users and costs before deciding.” I replied to the private feedback: “Thanks, Beatriz. You're right that the description doesn't explain the distinction. I need to compare the prototype with existing solutions before making a specific claim.” I left both comments unresolved because the questions still need work."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "I did not have enough information to identify a buyer, set a price, or explain how the prototype differs from existing solutions."
+          ],
+          "answers": [
+            "I noticed that Beatriz asked who would pay and how much, and that she privately pointed out the description did not explain how the prototype differs from existing solutions. Both were useful because they highlighted questions I still need to investigate.",
+            "I would not change the idea yet. I need to compare potential users, costs, and existing solutions before making specific changes or claims.",
+            "I would answer a comment that raises a relevant question or identifies a gap in the idea, even if my answer is that I need more information."
+          ],
+          "reasons": "I replied to both comments because they raised useful questions about pricing and differentiation. I made no edits and left the comments unresolved because I did not have enough information to address those questions yet."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 14137,
+          "prompt_tokens": 13789,
+          "cached_prompt_tokens": 9071,
+          "completion_tokens": 348,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1094,
+          "prompt_tokens": 852,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 242,
+          "reasoning_tokens": 46,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US022",
+      "slug": "paula-santamaria",
+      "name": "Paula Santamaría",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You published this idea last week: 'Adaptive maths practice'. Have a look at it. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I opened my idea, “Adaptive maths practice,” and saw that it’s listed as an education prototype with no collaborators yet. Its description says, “Chooses the next exercise from each student's past mistakes.” Beatriz asked, “Who would pay for it, and how much?” I replied, “Thanks, Beatriz. I haven't worked out who would pay or the pricing yet; I'll think that through.” In private feedback, she said, “The description does not explain what makes this different from existing solutions.” I replied, “Thanks for pointing this out. I need to make the difference from existing solutions clearer and look into what is already available.” I left both comments unresolved because I still need to work through those questions."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 5,
+          "difficulties": [
+            "I haven't worked out who would pay or the pricing yet.",
+            "I need to look into existing solutions and make the difference clearer."
+          ],
+          "answers": [
+            "I noticed that my idea is listed as an education prototype with no collaborators yet. Beatriz's questions about pricing and how it differs from existing solutions were useful because they showed me what I still need to work through.",
+            "I would make the description clearer about what distinguishes the idea from existing solutions, after looking into what's already available. I also need to think through who would pay and how much.",
+            "I would answer a comment when it raises a question or points out something I need to clarify, even if I don't have the answer yet."
+          ],
+          "reasons": "I replied to both comments because they raised useful questions about my idea. I left them unresolved because I still need to work through those questions."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 5574,
+          "prompt_tokens": 5283,
+          "cached_prompt_tokens": 1505,
+          "completion_tokens": 291,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 3
+        },
+        {
+          "total_tokens": 1083,
+          "prompt_tokens": 833,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 250,
+          "reasoning_tokens": 32,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US023",
+      "slug": "beatriz-olmedo",
+      "name": "Beatriz Olmedo",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Look for an idea you would consider supporting and decide whether you would like to contact its author. Do whatever you would really do, and stop when you would leave.",
+        "Continue your session. Find a student who knows Energy modelling and follow them."
+      ],
+      "accounts": [
+        "I reviewed Marina Escudero’s Smart radiators for lecture halls, a prototype using add-on valves and timetables to reduce heating in empty rooms. Her profile shows an energy engineering background, but the idea page gives no savings or cost figures, so I contacted her through private feedback: “Hi Marina, I run a small climate fund and your approach to reducing heating in empty lecture halls caught my attention. Have you tested the prototype in a building? I’d be interested in measured energy savings, installation and hardware costs per room, expected payback, and how the system handles timetable changes and occupant comfort. If you have pilot results or a brief budget, please share them here; I’d be open to a conversation if the economics and savings are promising.”",
+        "I followed Marina Escudero. Her profile lists Energy modelling as a skill; she is an energy engineering student interested in efficient buildings, with experience as an energy lab assistant and a classroom heat-loss map in her portfolio."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 3,
+          "difficulties": [
+            "The idea page did not provide savings or cost figures.",
+            "I did not establish whether students could be searched by skill."
+          ],
+          "answers": [
+            "Partly. Marina’s energy engineering background, energy lab experience, Energy modelling skill, and heat-loss map were relevant, but they were not enough to assess the investment.",
+            "I can’t tell. I saw Energy modelling listed on Marina’s profile, but I did not establish whether I could find students by skill.",
+            "I wanted evidence of a building pilot, measured energy savings, installation and hardware costs per room, expected payback, and details on handling timetable changes and occupant comfort."
+          ],
+          "reasons": "I contacted Marina privately because her background and approach were relevant, but the page lacked the numbers I needed to assess the opportunity. I followed her, but my experience did not establish whether finding students by skill was easy."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 14652,
+          "prompt_tokens": 14307,
+          "cached_prompt_tokens": 10566,
+          "completion_tokens": 345,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 6015,
+          "prompt_tokens": 5910,
+          "cached_prompt_tokens": 3081,
+          "completion_tokens": 105,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1140,
+          "prompt_tokens": 879,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 261,
+          "reasoning_tokens": 41,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US023",
+      "slug": "ricardo-navas",
+      "name": "Ricardo Navas",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Look for an idea you would consider supporting and decide whether you would like to contact its author. Do whatever you would really do, and stop when you would leave.",
+        "Continue your session. Find a student who knows Python and follow them."
+      ],
+      "accounts": [
+        "I explored Adaptive maths practice, a prototype that chooses exercises based on students’ past mistakes, and viewed its author Paula Santamaría’s profile. Her data science and peer tutoring experience made the idea worth discussing, although the project page offered little detail. I contacted her through private feedback: “Hi Paula, adaptive practice is an interesting approach, and your tutoring experience seems relevant. I'd be interested in learning more: have students tried the prototype, what results have you seen, and who do you see paying for it? Is there a demo we could look at? Happy to chat if you're open to it.”",
+        "I followed Adrián Cabrera after seeing Python listed among his skills. His profile describes him as a software engineering student who builds small web products, with backend internship experience and a timetable bot project. The site confirmed that I’m now following him."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 3,
+          "difficulties": [
+            "Paula's project page offered little detail.",
+            "I saw Python listed on Adrián's profile, but my experience does not establish how easy it is to search for students by skill."
+          ],
+          "answers": [
+            "Yes. Paula's data science and peer tutoring experience made her project worth discussing. Adrián's skills, internship and project experience were also useful.",
+            "I found Python listed among Adrián's skills, but I can't say whether it was easy to find students by skill generally.",
+            "For Paula, I wanted to know whether students had tried the prototype, what results she had seen, who might pay for it and whether there was a demo."
+          ],
+          "reasons": "I contacted Paula because her background and the adaptive practice idea seemed worth exploring, although I needed more evidence. I followed Adrián after seeing his Python skill and relevant software experience."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 22243,
+          "prompt_tokens": 21946,
+          "cached_prompt_tokens": 16615,
+          "completion_tokens": 297,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 5802,
+          "prompt_tokens": 5692,
+          "cached_prompt_tokens": 2973,
+          "completion_tokens": 110,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1117,
+          "prompt_tokens": 849,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 268,
+          "reasoning_tokens": 52,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US023",
+      "slug": "ines-quiroga",
+      "name": "Inés Quiroga",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Look for an idea you would consider supporting and decide whether you would like to contact its author. Do whatever you would really do, and stop when you would leave.",
+        "Continue your session. Find a student who knows UX design and follow them."
+      ],
+      "accounts": [
+        "Exploré «Low-cost breathing monitor», una banda para detectar problemas respiratorios durante el sueño que está en fase de prototipo. Vi que su autor, Iker Zabala, estudia ingeniería biomédica y ha realizado prácticas de innovación hospitalaria. Por su posible interés para el ámbito hospitalario, consideraría apoyar la idea y decidí contactarlo mediante este mensaje privado, que la plataforma confirmó como enviado: «Hola Iker, tu monitor de respiración me parece interesante para el ámbito hospitalario y consideraría apoyarlo. ¿Podrías contarme qué problemas respiratorios detecta, cómo habéis validado el prototipo y cuáles son los próximos pasos? Gracias, Inés.»",
+        "I followed Noa Fuentes because her profile lists UX design as a skill. She is a design engineering student focused on inclusive products, and the site confirmed that I am now following her."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 3,
+          "difficulties": [
+            "No puedo valorar si era fácil buscar estudiantes por habilidad con la información que recuerdo.",
+            "Necesitaba más información sobre la validación del prototipo y sus próximos pasos."
+          ],
+          "answers": [
+            "Sí. Saber que Iker estudia ingeniería biomédica y ha realizado prácticas de innovación hospitalaria me ayudó a considerar su proyecto.",
+            "Vi que Noa tenía UX design entre sus habilidades, pero no puedo decir si era fácil encontrar estudiantes mediante una búsqueda por habilidad.",
+            "Me faltaba saber qué problemas respiratorios detecta el prototipo, cómo se ha validado y cuáles son sus próximos pasos."
+          ],
+          "reasons": "Contacté a Iker porque su proyecto podría interesar al ámbito hospitalario, pero necesitaba más información antes de decidir si apoyarlo. Seguí a Noa por su habilidad en UX design y su enfoque en productos inclusivos."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 14433,
+          "prompt_tokens": 14136,
+          "cached_prompt_tokens": 10504,
+          "completion_tokens": 297,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 5792,
+          "prompt_tokens": 5693,
+          "cached_prompt_tokens": 2974,
+          "completion_tokens": 99,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1143,
+          "prompt_tokens": 859,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 284,
+          "reasoning_tokens": 65,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US023",
+      "slug": "tomas-berenguer",
+      "name": "Tomás Berenguer",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Look for an idea you would consider supporting and decide whether you would like to contact its author. Do whatever you would really do, and stop when you would leave.",
+        "Continue your session. Find a student who knows Biomedical devices and follow them."
+      ],
+      "accounts": [
+        "I looked at Paula Santamaría’s Adaptive maths practice, a prototype that chooses exercises based on students’ past mistakes. Her profile says she is a data science student and peer tutor. I would consider supporting the idea because of its potential for personalised learning, though I would want to know more about the teaching approach, testing and student-data protection first. I contacted Paula through private feedback: “Hello Paula, your adaptive maths practice idea caught my attention. As a retired head teacher who mentors education start-ups, I would be interested in learning more and seeing whether I could support you. How does the prototype identify misconceptions and choose the next exercise? Have you tested it with students or teachers, and what have you learned so far? I would also be interested in how you handle student data. Best wishes, Tomás”",
+        "I followed Iker Zabala after seeing that his profile lists Biomedical devices as a skill. He is a biomedical engineering student developing low-cost sensors, with a breathing sensor project and a hospital innovation placement. The site confirmed that I am now following him."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 3,
+          "difficulties": [
+            "I cannot tell from this experience how easy it was to find students by skill.",
+            "Paula’s teaching approach, testing and student-data protection needed more explanation."
+          ],
+          "answers": [
+            "Yes. Paula’s profile and prototype were useful in deciding that I would consider supporting her idea. Iker’s profile also showed his biomedical devices skill and relevant experience.",
+            "I saw Biomedical devices listed as a skill on Iker’s profile, but I cannot say whether it was easy to find students by skill.",
+            "I wanted to know how Paula’s prototype identifies misconceptions and chooses exercises, whether it has been tested with students or teachers, what she has learned, and how she handles student data."
+          ],
+          "reasons": "I contacted Paula because her idea showed potential for personalised learning, though I wanted more information before deciding on support. I followed Iker after seeing his relevant skill and experience, and the site confirmed the follow."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 14573,
+          "prompt_tokens": 14226,
+          "cached_prompt_tokens": 10526,
+          "completion_tokens": 347,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 5
+        },
+        {
+          "total_tokens": 5948,
+          "prompt_tokens": 5837,
+          "cached_prompt_tokens": 3046,
+          "completion_tokens": 111,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1187,
+          "prompt_tokens": 894,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 293,
+          "reasoning_tokens": 65,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US023",
+      "slug": "helena-duarte",
+      "name": "Helena Duarte",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. Look for an idea you would consider supporting and decide whether you would like to contact its author. Do whatever you would really do, and stop when you would leave.",
+        "Continue your session. Find a student who knows Data analysis and follow them."
+      ],
+      "accounts": [
+        "I reviewed Marco Bianchi’s crowdfunding idea and profile, then considered Sara Ito’s micro-investment club: a guided platform where students would learn using simulated portfolios before investing real money. Its simulation-first approach interested me, but the page gave no details about progress, demand or safeguards, so I contacted Sara through private feedback: “Hi Sara, I’m interested in the simulation-first approach to financial education and would be open to discussing potential support. What stage is the project at, have you tested demand with students, and how would you handle investor protection and regulation before introducing real-money investing?” The site confirmed that the feedback was submitted.",
+        "I followed Paula Santamaría because her profile lists Data analysis as a skill. She is a data science student and peer tutor, and her portfolio includes an Exam question analyser. The site confirmed: “You are now following Paula Santamaría.”"
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 3,
+          "difficulties": [
+            "Sara’s page did not provide details about project progress, student demand or safeguards.",
+            "I saw Paula’s skill on her profile, but did not establish whether students could be searched by skill."
+          ],
+          "answers": [
+            "Yes, partly. Sara’s idea and Paula’s skills and portfolio were useful, but they were not enough for a full investment decision.",
+            "I found Paula’s Data analysis skill on her profile, but I cannot say whether it was easy to find students by skill.",
+            "Sara’s project page lacked details about its stage, tested demand, investor protection and regulation before real-money investing."
+          ],
+          "reasons": "I contacted Sara because the simulation-first approach interested me, but I needed more information before considering support. I followed Paula because her profile listed Data analysis as a skill and included a relevant portfolio project."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 22122,
+          "prompt_tokens": 21831,
+          "cached_prompt_tokens": 16544,
+          "completion_tokens": 291,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 5732,
+          "prompt_tokens": 5622,
+          "cached_prompt_tokens": 2939,
+          "completion_tokens": 110,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 4
+        },
+        {
+          "total_tokens": 1124,
+          "prompt_tokens": 851,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 273,
+          "reasoning_tokens": 64,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US035",
+      "slug": "marina-escudero",
+      "name": "Marina Escudero",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You have a sustainability prototype that lowers energy use in university buildings, and you need funding and mentoring. Look for an investor who suits your project and decide whether to contact them. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I browsed the investors and viewed Beatriz Olmedo’s profile: she is a partner at a small climate fund, has ten years’ experience in energy finance, and offers seed funding and mentoring in clean energy and sustainability. That seemed a good fit, so I contacted her through Chats and sent: “Hola Beatriz, soy Marina, estudiante de Ingeniería de la Energía en la UPM. Tengo un prototipo de sostenibilidad que reduce el consumo energético en edificios universitarios y estoy buscando financiación y mentoría. He visto que trabajas en un fondo climático y que te interesan la energía limpia y la sostenibilidad. ¿Te interesaría conocer el proyecto y valorar si podría encajar con vuestro fondo? Muchas gracias.” The message appeared in the conversation; there was no reply yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [],
+          "answers": [
+            "Yes. Beatriz Olmedo seemed a good fit because she offers seed funding and mentoring in clean energy and sustainability.",
+            "It was fairly easy: I found her profile among the investors and contacted her through Chats.",
+            "There was no reply yet, so I don't know whether the project might fit her fund."
+          ],
+          "reasons": "I contacted Beatriz because her experience and interests seemed relevant to my project. My message appeared in the conversation, but she had not replied yet."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 11418,
+          "prompt_tokens": 11049,
+          "cached_prompt_tokens": 9625,
+          "completion_tokens": 369,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1026,
+          "prompt_tokens": 843,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 183,
+          "reasoning_tokens": 41,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US035",
+      "slug": "adrian-cabrera",
+      "name": "Adrián Cabrera",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You have a sustainability prototype that lowers energy use in university buildings, and you need funding and mentoring. Look for an investor who suits your project and decide whether to contact them. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I reviewed the investor profiles and contacted Beatriz Olmedo because she works at a climate fund, has ten years’ experience in energy finance, and offers seed funding and mentoring in clean energy and sustainability. Her profile had no public feedback. I sent her this message: “Hola Beatriz, soy Adrián, estudiante de la UPM. Tengo un prototipo de sostenibilidad que reduce el consumo energético en edificios universitarios y estoy buscando financiación y mentoría. He visto que trabajas en un fondo climático y que tienes experiencia en financiación energética. ¿Te interesaría que te contara más sobre el proyecto y explorar si podría encajar contigo? ¡Gracias!”"
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "Her profile had no public feedback."
+          ],
+          "answers": [
+            "Yes. I contacted Beatriz Olmedo because she works at a climate fund, has ten years’ experience in energy finance, and offers seed funding and mentoring in clean energy and sustainability.",
+            "It seemed fairly easy: I reviewed the investor profiles and sent Beatriz a message.",
+            "Her profile had no public feedback."
+          ],
+          "reasons": "I contacted Beatriz because her experience and interests matched my sustainability project. I could not assess public feedback because her profile had none."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 11378,
+          "prompt_tokens": 11043,
+          "cached_prompt_tokens": 7230,
+          "completion_tokens": 335,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1015,
+          "prompt_tokens": 816,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 199,
+          "reasoning_tokens": 47,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US035",
+      "slug": "noa-fuentes",
+      "name": "Noa Fuentes",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You have a sustainability prototype that lowers energy use in university buildings, and you need funding and mentoring. Look for an investor who suits your project and decide whether to contact them. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I explored the investor profiles and chose Beatriz Olmedo because she works in clean energy and sustainability, has ten years of experience in energy finance, and offers seed funding and mentoring. Her profile had no public feedback. I started a chat and sent: “Hola Beatriz, soy Noa, estudiante de la UPM. Tengo un prototipo de sostenibilidad que reduce el consumo de energía en edificios universitarios y estoy buscando financiación y mentoría para desarrollarlo. He visto que trabajas en energía y sostenibilidad y ofreces ambas. ¿Te interesaría conocer el proyecto y hablar sobre posibles próximos pasos? Muchas gracias.”"
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "Beatriz’s profile had no public feedback."
+          ],
+          "answers": [
+            "Yes, I found Beatriz Olmedo. She works in clean energy and sustainability, has ten years of experience in energy finance, and offers seed funding and mentoring.",
+            "It was fairly easy: I explored the investor profiles, chose Beatriz, started a chat, and sent her a message.",
+            "Her profile had no public feedback."
+          ],
+          "reasons": "I contacted Beatriz because her experience and what she offers fit my sustainability project. I would have liked to see public feedback on her profile."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 11341,
+          "prompt_tokens": 11015,
+          "cached_prompt_tokens": 7214,
+          "completion_tokens": 326,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1059,
+          "prompt_tokens": 806,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 253,
+          "reasoning_tokens": 93,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US035",
+      "slug": "iker-zabala",
+      "name": "Iker Zabala",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You have a sustainability prototype that lowers energy use in university buildings, and you need funding and mentoring. Look for an investor who suits your project and decide whether to contact them. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "Revisé los cinco perfiles de inversores y elegí a Beatriz Olmedo porque trabaja en un fondo climático, tiene diez años de experiencia en financiación energética y ofrece financiación semilla y mentoría. Su perfil indica interés en energía limpia y sostenibilidad, aunque aún no tiene valoraciones públicas. Le envié este mensaje: «Hola Beatriz, soy Iker, estudiante de máster en ingeniería biomédica en la UPM. Tengo un prototipo funcional de sostenibilidad para reducir el consumo energético en edificios universitarios y busco financiación y mentoría para desarrollarlo. He visto tu experiencia en financiación energética y tu interés en energía limpia y sostenibilidad. ¿Encajaría un proyecto como este con vuestro fondo? Si te interesa, puedo contarte más sobre el prototipo y conversar sobre los próximos pasos. Gracias por tu tiempo.»"
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "Su perfil aún no tenía valoraciones públicas."
+          ],
+          "answers": [
+            "Revisé los cinco perfiles de inversores y elegí a Beatriz Olmedo porque trabaja en un fondo climático, tiene diez años de experiencia en financiación energética y ofrece financiación semilla y mentoría.",
+            "Fue relativamente fácil. Le envié este mensaje: «Hola Beatriz, soy Iker, estudiante de máster en ingeniería biomédica en la UPM. Tengo un prototipo funcional de sostenibilidad para reducir el consumo energético en edificios universitarios y busco financiación y mentoría para desarrollarlo. He visto tu experiencia en financiación energética y tu interés en energía limpia y sostenibilidad. ¿Encajaría un proyecto como este con vuestro fondo? Si te interesa, puedo contarte más sobre el prototipo y conversar sobre los próximos pasos. Gracias por tu tiempo.»",
+            "Su perfil indica interés en energía limpia y sostenibilidad, aunque aún no tiene valoraciones públicas."
+          ],
+          "reasons": "Elegí a Beatriz por su experiencia y por su interés en energía limpia y sostenibilidad. Le envié un mensaje para preguntarle si el proyecto encajaría con su fondo."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 11453,
+          "prompt_tokens": 11055,
+          "cached_prompt_tokens": 7206,
+          "completion_tokens": 398,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1362,
+          "prompt_tokens": 848,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 514,
+          "reasoning_tokens": 235,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    },
+    {
+      "story": "US035",
+      "slug": "paula-santamaria",
+      "name": "Paula Santamaría",
+      "status": "complete",
+      "instructions": [
+        "We are testing the platform, not you: there are no wrong answers. You are already signed in and your session starts on the home page. You have a sustainability prototype that lowers energy use in university buildings, and you need funding and mentoring. Look for an investor who suits your project and decide whether to contact them. Do whatever you would really do, and stop when you would leave."
+      ],
+      "accounts": [
+        "I explored the investors and chose Beatriz Olmedo because her profile lists clean energy and sustainability, ten years in energy finance, and seed funding and mentoring. I sent her this message: “Hola, Beatriz: soy Paula, estudiante de la UPM. Tengo un prototipo de sostenibilidad que reduce el consumo de energía en edificios universitarios y busco financiación y mentoría para desarrollarlo. He visto que trabajas en energía y sostenibilidad y que ofreces ambas. ¿Te interesaría conocer el proyecto y hablar sobre cómo podrías apoyarlo? Gracias por tu tiempo.” The message appeared in the chat; there was no reply yet."
+      ],
+      "opinions": [
+        {
+          "completed": true,
+          "ease": 4,
+          "difficulties": [
+            "There was no reply yet."
+          ],
+          "answers": [
+            "Yes, Beatriz Olmedo.",
+            "It was fairly easy: I found her profile and sent her a message, which appeared in the chat.",
+            "A reply from Beatriz was still missing."
+          ],
+          "reasons": "I chose Beatriz because her profile matched my sustainability project and listed both seed funding and mentoring. I sent her a message, but there was no reply yet."
+        }
+      ],
+      "usage": [
+        {
+          "total_tokens": 11365,
+          "prompt_tokens": 11029,
+          "cached_prompt_tokens": 7218,
+          "completion_tokens": 336,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 6
+        },
+        {
+          "total_tokens": 1151,
+          "prompt_tokens": 812,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 339,
+          "reasoning_tokens": 206,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        }
+      ]
+    }
+  ]
+}
