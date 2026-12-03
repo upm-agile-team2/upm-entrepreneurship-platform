@@ -16,7 +16,14 @@
       {% if is_own_profile and profile %}
         <a class="btn btn-primary" href="{% url 'accounts:edit_investor_profile' %}">{% translate "Edit profile" %}</a>
       {% elif not is_own_profile %}
-        <a class="btn btn-outline-secondary" href="{% url 'accounts:investor_discovery' %}">{% translate "Back to investors" %}</a>
+        <div class="d-flex flex-wrap gap-2">
+          <form method="post" action="{% url 'chat:start' %}">
+            {% csrf_token %}
+            <input type="hidden" name="recipient" value="{{ investor.pk }}">
+            <button type="submit" class="btn btn-primary">{% translate "Message" %}</button>
+          </form>
+          <a class="btn btn-outline-secondary" href="{% url 'accounts:investor_discovery' %}">{% translate "Back to investors" %}</a>
+        </div>
       {% endif %}
     </header>
 
