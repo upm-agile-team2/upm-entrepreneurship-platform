@@ -1,0 +1,113 @@
+# Default values for upm-platform. Install with at least:
+#   helm install upm deploy/helm/upm-platform --set secretKey=<random string>
+
+image:
+  # Built locally with: podman build -t localhost/upm-platform:dev -f Containerfile .
+  repository: localhost/upm-platform
+  # Defaults to the chart appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# Django SECRET_KEY. Required unless existingSecret is set.
+secretKey: ""
+
+# Name of a Secret you manage yourself instead of the chart's. It must contain
+# DJANGO_SECRET_KEY and DATABASE_URL (and POSTGRES_PASSWORD when postgresql.enabled).
+existingSecret: ""
+
+django:
+  # Extra host names added to DJANGO_ALLOWED_HOSTS. localhost, 127.0.0.1, the
+  # Service names and the ingress host are always allowed.
+  allowedHosts: []
+  # Extra origins added to DJANGO_CSRF_TRUSTED_ORIGINS (e.g. https://upm.example.org).
+  # The ingress host is added automatically.
+  csrfTrustedOrigins: []
+  # Set to true whenever the site is served over HTTPS (secure cookies, trust X-Forwarded-Proto).
+  # Keep false for plain-HTTP access such as kubectl port-forward, or sign-in breaks.
+  secureCookies: false
+  # Set to false to require sign-in for every application page.
+  allowAnonymousAccess: true
+  # Extra environment variables for the web container.
+  extraEnv: {}
+
+gunicorn:
+  workers: 2
+  # Extra flags, e.g. "--timeout 60".
+  extraArgs: ""
+
+# One replica only: the media volume is ReadWriteOnce.
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+  annotations: {}
+  tls:
+    enabled: false
+    # Secret holding the TLS certificate for the host (not created by this chart).
+    secretName: ""
+
+# Uploaded profile pictures.
+media:
+  persistence:
+    size: 1Gi
+    # Empty uses the cluster's default StorageClass.
+    storageClass: ""
+    accessMode: ReadWriteOnce
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Bundled single-instance PostgreSQL. Disable to use externalDatabase.url.
+postgresql:
+  enabled: true
+  image:
+    repository: docker.io/library/postgres
+    tag: "16-alpine"
+    pullPolicy: IfNotPresent
+  auth:
+    username: upm
+    database: upm
+    # Generated on first install and kept on upgrades when empty.
+    password: ""
+  persistence:
+    size: 1Gi
+    storageClass: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+externalDatabase:
+  # Used when postgresql.enabled is false, e.g. postgres://user:password@host:5432/upm
+  url: ""

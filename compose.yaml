@@ -1,0 +1,65 @@
+# Local development stack: Django (runserver, live reload) + PostgreSQL.
+#
+#   podman compose up            # or: docker compose up
+#   open http://localhost:8000/
+#
+# For development only. Deployments use the Helm chart in deploy/helm/upm-platform.
+# Optional host-port overrides go in a git-ignored .env file:
+#   WEB_PORT=8001
+#   DB_PORT=5434
+
+name: upm-platform
+
+services:
+  db:
+    # Same major version as the Helm chart.
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: upm
+      POSTGRES_PASSWORD: upm
+      POSTGRES_DB: upm
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # 5433 on the host so it does not clash with a locally installed PostgreSQL.
+      - "${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U upm -d upm"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  web:
+    # Same image (and dependencies) as the deployment; only how it runs changes.
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/upm-platform:compose
+    # Root inside a rootless container is the developer's own user on the host, so
+    # files written to the working tree (media/, new migrations) belong to them.
+    user: "0:0"
+    command: >
+      sh -c "python manage.py migrate --no-input
+      && exec python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_DEBUG: "True"
+      DJANGO_SERVE_MEDIA: "False"
+      DJANGO_SECRET_KEY: compose-local-development-only
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0
+      DATABASE_URL: postgres://upm:upm@db:5432/upm
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      # The working tree replaces the image's /app: edits reload without a rebuild.
+      - .:/app:z
+      # The image declares /app/media as a VOLUME, which would otherwise get an
+      # anonymous volume hiding ./media. Mount it explicitly: uploads land in the
+      # git-ignored ./media and survive `compose down`.
+      - ./media:/app/media:z
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

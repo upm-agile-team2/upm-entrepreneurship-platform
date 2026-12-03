@@ -15,6 +15,7 @@ class AnonymousAccessMiddleware:
                 reverse("accounts:login"),
                 reverse("accounts:signup"),
                 reverse("accounts:logout"),
+                reverse("healthz"),
             }
             if (
                 request.path not in public_paths
