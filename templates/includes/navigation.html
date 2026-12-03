@@ -1,0 +1,85 @@
+{% load i18n %}
+{% with current_view=request.resolver_match.view_name %}
+  {% if user.is_authenticated %}
+    {% if user.is_student %}
+      <li class="nav-lead"><a class="btn btn-primary nav-action" href="{% url 'ideas:publish' %}"{% if current_view == 'ideas:publish' %} aria-current="page"{% endif %}><span aria-hidden="true">+</span> {% translate "Publish an idea" %}</a></li>
+    {% endif %}
+    <li class="nav-explore">
+      <details class="nav-group" name="site-navigation">
+        <summary class="nav-trigger">{% translate "Explore" %}</summary>
+        <ul class="nav-panel">
+          <li><a class="nav-option" href="{% url 'ideas:home' %}"{% if current_view == 'ideas:home' %} aria-current="page"{% endif %}>{% translate "Ideas" %}</a></li>
+          {% if user.is_student or user.is_investor %}
+            <li><a class="nav-option" href="{% url 'accounts:student_discovery' %}"{% if current_view == 'accounts:student_discovery' %} aria-current="page"{% endif %}>{% translate "Students" %}</a></li>
+          {% endif %}
+          {% if user.is_student %}
+            <li><a class="nav-option" href="{% url 'accounts:investor_discovery' %}"{% if current_view == 'accounts:investor_discovery' %} aria-current="page"{% endif %}>{% translate "Investors" %}</a></li>
+          {% elif user.is_investor %}
+            <li><a class="nav-option" href="{% url 'accounts:following' %}"{% if current_view == 'accounts:following' %} aria-current="page"{% endif %}>{% translate "Following" %}</a></li>
+          {% endif %}
+        </ul>
+      </details>
+    </li>
+    <li class="nav-activity">
+      <details class="nav-group" name="site-navigation">
+        <summary class="nav-trigger">
+          {% translate "Activity" %}
+          {% if unread_message_count or unread_notification_count %}
+            <span class="nav-unread-dot" aria-hidden="true"></span>
+            <span class="visually-hidden">{% translate "Unread activity" %}</span>
+          {% endif %}
+        </summary>
+        <ul class="nav-panel">
+          {% if user.is_student or user.is_investor %}
+            <li>
+              <a class="nav-option" href="{% url 'chat:list' %}"{% if current_view == 'chat:list' %} aria-current="page"{% endif %}>
+                {% translate "Chats" %}
+                {% if unread_message_count %}
+                  <span class="nav-count" aria-label="{% blocktranslate count count=unread_message_count %}{{ count }} unread message{% plural %}{{ count }} unread messages{% endblocktranslate %}">{{ unread_message_count }}</span>
+                {% endif %}
+              </a>
+            </li>
+          {% endif %}
+          <li>
+            <a class="nav-option" href="{% url 'ideas:notifications' %}"{% if current_view == 'ideas:notifications' %} aria-current="page"{% endif %}>
+              {% translate "Notifications" %}
+              {% if unread_notification_count %}
+                <span class="nav-count" aria-label="{% blocktranslate count count=unread_notification_count %}{{ count }} unread notification{% plural %}{{ count }} unread notifications{% endblocktranslate %}">{{ unread_notification_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          {% if user.is_student %}
+            <li><a class="nav-option" href="{% url 'ideas:collaborator_requests' %}"{% if current_view == 'ideas:collaborator_requests' %} aria-current="page"{% endif %}>{% translate "Collaborator requests" %}</a></li>
+          {% endif %}
+        </ul>
+      </details>
+    </li>
+    <li class="nav-account">
+      <details class="nav-group" name="site-navigation">
+        <summary class="nav-trigger">
+          {% include "accounts/includes/avatar.html" with avatar_user=user avatar_class="profile-avatar" avatar_size=34 decorative=True only %}
+          <span class="account-name">{{ user.name }}</span>
+        </summary>
+        <ul class="nav-panel nav-panel-end">
+          <li class="nav-identity">
+            <strong>{{ user.name }}</strong>
+            <span>{{ user.get_role_display }}</span>
+          </li>
+          {% if user.is_student %}
+            <li><a class="nav-option" href="{% url 'accounts:my_profile' %}"{% if current_view == 'accounts:my_profile' %} aria-current="page"{% endif %}>{% translate "My profile" %}</a></li>
+          {% elif user.is_investor %}
+            <li><a class="nav-option" href="{% url 'accounts:my_investor_profile' %}"{% if current_view == 'accounts:my_investor_profile' %} aria-current="page"{% endif %}>{% translate "My profile" %}</a></li>
+          {% endif %}
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="nav-option">{% translate "Log out" %}</button>
+            </form>
+          </li>
+        </ul>
+      </details>
+    </li>
+  {% else %}
+    <li><a class="btn btn-primary nav-action" href="{% url 'accounts:login' %}"{% if current_view == 'accounts:login' %} aria-current="page"{% endif %}>{% translate "Log in" %}</a></li>
+  {% endif %}
+{% endwith %}

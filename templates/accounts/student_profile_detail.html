@@ -5,11 +5,13 @@
 
 {% block content %}
   <section aria-labelledby="profile-title">
-    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-      <div class="profile-heading">
-        <p class="eyebrow">{% translate "Student profile" %}</p>
-        {% include "accounts/includes/avatar.html" with avatar_user=student avatar_class="profile-avatar profile-avatar--large" avatar_size=112 only %}
-        <h1 id="profile-title">{{ student.name }}</h1>
+    <header class="profile-hero">
+      <div class="profile-identity">
+        {% include "accounts/includes/avatar.html" with avatar_user=student avatar_class="profile-avatar" avatar_size=96 decorative=True only %}
+        <div class="profile-heading">
+          <p class="eyebrow">{% translate "Student profile" %}</p>
+          <h1 id="profile-title">{{ student.name }}</h1>
+        </div>
       </div>
       {% if is_own_profile %}
         <a class="btn btn-primary" href="{% url 'accounts:student_profile' %}">{% translate "Edit profile" %}</a>
@@ -21,11 +23,11 @@
           </button>
         </form>
       {% endif %}
-    </div>
+    </header>
 
     {% if collaborator_request_form %}
       {% with request_form=collaborator_request_form %}
-        <section class="card mb-4" aria-labelledby="collaborator-request-title">
+        <section class="card profile-section mb-4" aria-labelledby="collaborator-request-title">
           <div class="card-body">
             <h2 id="collaborator-request-title" class="h4">{% translate "Request Collaborator" %}</h2>
             <p>{% blocktranslate with name=student.name %}Invite {{ name }} to help develop one of your published projects.{% endblocktranslate %}</p>
@@ -58,21 +60,6 @@
       {% endwith %}
     {% endif %}
 
-    {% if is_own_profile %}
-      <section class="card mb-4" aria-labelledby="profile-visits-title">
-        <div class="card-body">
-          <h2 id="profile-visits-title" class="h4">{% translate "Profile visits" %}</h2>
-          {% if profile_visit_count %}
-            <p class="mb-0">
-              {% blocktranslate count counter=profile_visit_count %}Investors have visited your profile {{ counter }} time.{% plural %}Investors have visited your profile {{ counter }} times.{% endblocktranslate %}
-            </p>
-          {% else %}
-            <p class="text-body-secondary mb-0">{% translate "No visits have been recorded yet." %}</p>
-          {% endif %}
-        </div>
-      </section>
-    {% endif %}
-
     {% if not profile %}
       <div class="alert alert-info" role="status">
         {% if is_own_profile %}
@@ -82,14 +69,65 @@
           {% translate "This student has not added profile information yet." %}
         {% endif %}
       </div>
-    {% else %}
-      <div class="row g-4">
-        {% if social_links %}
-          <div class="col-12">
+    {% endif %}
+
+    {% if profile or is_own_profile %}
+      <div class="profile-layout">
+        {% if profile %}
+          <div class="profile-main">
+            <section class="card profile-section" aria-labelledby="profile-bio-title">
+              <div class="card-body">
+                <h2 id="profile-bio-title" class="h4">{% translate "About" %}</h2>
+                {% if profile.bio %}<p class="mb-0">{{ profile.bio|linebreaksbr }}</p>{% else %}<p class="text-body-secondary mb-0">{% translate "No bio added yet." %}</p>{% endif %}
+              </div>
+            </section>
+            <section class="card profile-section" aria-labelledby="profile-projects-title">
+              <div class="card-body">
+                <h2 id="profile-projects-title" class="h4">{% translate "Portfolio projects" %}</h2>
+                {% if portfolio_projects %}
+                  <ul class="list-unstyled profile-entries mb-0">
+                    {% for entry in portfolio_projects %}<li>{% include "accounts/includes/profile_entry.html" %}</li>{% endfor %}
+                  </ul>
+                {% else %}
+                  <p class="text-body-secondary mb-0">{% translate "No projects added yet." %}</p>
+                {% endif %}
+              </div>
+            </section>
+            <section class="card profile-section" aria-labelledby="profile-experience-title">
+              <div class="card-body">
+                <h2 id="profile-experience-title" class="h4">{% translate "Experience" %}</h2>
+                {% if experience_entries %}
+                  <ul class="list-unstyled profile-entries mb-0">
+                    {% for entry in experience_entries %}<li>{% include "accounts/includes/profile_entry.html" %}</li>{% endfor %}
+                  </ul>
+                {% else %}
+                  <p class="text-body-secondary mb-0">{% translate "No experience added yet." %}</p>
+                {% endif %}
+              </div>
+            </section>
+          </div>
+        {% endif %}
+
+        <aside class="profile-sidebar" aria-label="{% translate 'Profile details' %}">
+          {% if profile %}
+            <section class="card profile-section" aria-labelledby="profile-skills-title">
+              <div class="card-body">
+                <h2 id="profile-skills-title" class="h4">{% translate "Skills" %}</h2>
+                {% if skills %}
+                  <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                    {% for skill in skills %}<li><span class="badge text-bg-secondary">{{ skill.name }}</span></li>{% endfor %}
+                  </ul>
+                {% else %}
+                  <p class="text-body-secondary mb-0">{% translate "No skills added yet." %}</p>
+                {% endif %}
+              </div>
+            </section>
+          {% endif %}
+          {% if social_links %}
             <section class="card profile-section" aria-labelledby="profile-social-title">
               <div class="card-body">
                 <h2 id="profile-social-title" class="h4">{% translate "Social media" %}</h2>
-                <ul class="list-unstyled d-flex flex-wrap gap-3 mb-0">
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
                   {% for link in social_links %}
                     <li>
                       <a class="btn btn-outline-primary d-inline-flex align-items-center gap-2" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
@@ -102,58 +140,22 @@
                 </ul>
               </div>
             </section>
-          </div>
-        {% endif %}
-        <div class="col-12">
-          <section class="card h-100 profile-section" aria-labelledby="profile-bio-title">
-            <div class="card-body">
-              <h2 id="profile-bio-title" class="h4">{% translate "About" %}</h2>
-              {% if profile.bio %}<p class="mb-0">{{ profile.bio|linebreaksbr }}</p>{% else %}<p class="text-body-secondary mb-0">{% translate "No bio added yet." %}</p>{% endif %}
-            </div>
-          </section>
-        </div>
-        <div class="col-12 col-lg-4">
-          <section class="card h-100 profile-section" aria-labelledby="profile-skills-title">
-            <div class="card-body">
-              <h2 id="profile-skills-title" class="h4">{% translate "Skills" %}</h2>
-              {% if skills %}
-                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
-                  {% for skill in skills %}<li><span class="badge text-bg-secondary">{{ skill.name }}</span></li>{% endfor %}
-                </ul>
-              {% else %}
-                <p class="text-body-secondary mb-0">{% translate "No skills added yet." %}</p>
-              {% endif %}
-            </div>
-          </section>
-        </div>
-        <div class="col-12 col-lg-4">
-          <section class="card h-100 profile-section" aria-labelledby="profile-projects-title">
-            <div class="card-body">
-              <h2 id="profile-projects-title" class="h4">{% translate "Portfolio projects" %}</h2>
-              {% if portfolio_projects %}
-                <ul class="list-unstyled profile-entries mb-0">
-                  {% for entry in portfolio_projects %}<li>{% include "accounts/includes/profile_entry.html" %}</li>{% endfor %}
-                </ul>
-              {% else %}
-                <p class="text-body-secondary mb-0">{% translate "No projects added yet." %}</p>
-              {% endif %}
-            </div>
-          </section>
-        </div>
-        <div class="col-12 col-lg-4">
-          <section class="card h-100 profile-section" aria-labelledby="profile-experience-title">
-            <div class="card-body">
-              <h2 id="profile-experience-title" class="h4">{% translate "Experience" %}</h2>
-              {% if experience_entries %}
-                <ul class="list-unstyled profile-entries mb-0">
-                  {% for entry in experience_entries %}<li>{% include "accounts/includes/profile_entry.html" %}</li>{% endfor %}
-                </ul>
-              {% else %}
-                <p class="text-body-secondary mb-0">{% translate "No experience added yet." %}</p>
-              {% endif %}
-            </div>
-          </section>
-        </div>
+          {% endif %}
+          {% if is_own_profile %}
+            <section class="card profile-section" aria-labelledby="profile-visits-title">
+              <div class="card-body">
+                <h2 id="profile-visits-title" class="h4">{% translate "Profile visits" %}</h2>
+                {% if profile_visit_count %}
+                  <p class="mb-0">
+                    {% blocktranslate count counter=profile_visit_count %}Investors have visited your profile {{ counter }} time.{% plural %}Investors have visited your profile {{ counter }} times.{% endblocktranslate %}
+                  </p>
+                {% else %}
+                  <p class="text-body-secondary mb-0">{% translate "No visits have been recorded yet." %}</p>
+                {% endif %}
+              </div>
+            </section>
+          {% endif %}
+        </aside>
       </div>
     {% endif %}
   </section>

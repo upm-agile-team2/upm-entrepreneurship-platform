@@ -328,6 +328,7 @@ def _render_idea_detail_with_reply_form(request, idea, feedback, form):
             "feedback_items": _visible_feedback(idea, request.user),
             "feedback_form": FeedbackForm(),
             "reply_form": form,
+            "reply_feedback_id": feedback.pk,
         },
     )
 

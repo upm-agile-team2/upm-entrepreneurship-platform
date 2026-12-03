@@ -196,6 +196,8 @@ class InvestorDiscoveryTests(TestCase):
         self.assertNotContains(no_matches, self.avery.name)
         invalid = self.client.get(url, {"interest": "bad-input"})
         self.assertContains(invalid, "Check your interest selection")
+        self.assertContains(invalid, 'aria-describedby="id_interest_error"')
+        self.assertContains(invalid, 'id="id_interest_error"', count=1)
         self.assertNotContains(invalid, self.avery.name)
         InvestorProfile.objects.all().delete()
         self.assertContains(self.client.get(url), "No investor profiles yet")

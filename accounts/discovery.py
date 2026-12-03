@@ -19,7 +19,6 @@ class StudentProfileFilterForm(BootstrapFormMixin, forms.Form):
         required=False,
         empty_label=_("All skills"),
         label=_("Skill or expertise"),
-        help_text=_("Choose one skill to find matching students."),
         error_messages={"invalid_choice": _("Choose a skill from the list.")},
     )
 

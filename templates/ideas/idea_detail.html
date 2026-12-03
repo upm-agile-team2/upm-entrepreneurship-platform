@@ -4,156 +4,183 @@
 {% block title %}{{ idea.title }} | UPM ideaHub{% endblock %}
 
 {% block content %}
-  <div class="detail-layout">
-  <article class="detail-surface" aria-labelledby="idea-title">
-    <header class="detail-header">
-    {% if idea.category %}
-      <p class="mb-2">
-        <span class="visually-hidden">{% translate "Category:" %} </span>
-        <span class="badge text-bg-secondary">{{ idea.category.name }}</span>
-      </p>
-    {% endif %}
-    <h1 id="idea-title">{{ idea.title }}</h1>
-    <div class="idea-meta detail-meta">
-      {% if idea.owner.name %}
-        {% if user.is_authenticated and user.is_investor and idea.owner.is_student %}
-          <a class="idea-author" href="{% url 'accounts:investor_profile' idea.owner.pk %}">{{ idea.owner.name }}</a>
-        {% else %}
-          <span class="idea-author">{{ idea.owner.name }}</span>
-        {% endif %}
-        <span aria-hidden="true">&middot;</span>
-      {% endif %}
-      <time datetime="{{ idea.published_at|date:'c' }}">{{ idea.published_at|date:"M j, Y" }}</time>
-    </div>
-    {% with support_labels=idea.required_support_labels %}
-      {% if idea.development_stage or support_labels %}
-        <div id="project-needs" class="d-flex flex-column gap-3 mt-4">
-          {% if idea.development_stage %}
-            <div id="project-development-stage" class="d-flex flex-wrap align-items-center gap-2">
-              <span class="small text-body-secondary">{% translate "Development stage" %}:</span>
-              <span class="badge text-bg-primary">{{ idea.get_development_stage_display }}</span>
-            </div>
+  <div class="idea-detail-page">
+    <a href="{% url 'ideas:home' %}" class="back-link idea-back-link">{% translate "Back to ideas" %}</a>
+
+    <article aria-labelledby="idea-title">
+      <header class="idea-detail-heading">
+        <div class="idea-detail-intro">
+          {% if idea.category %}
+            <p class="mb-2">
+              <span class="visually-hidden">{% translate "Category:" %} </span>
+              <span class="badge text-bg-secondary">{{ idea.category.name }}</span>
+            </p>
           {% endif %}
-          {% if support_labels %}
-            <div id="project-required-support" class="d-flex flex-wrap align-items-center gap-2">
-              <span class="small text-body-secondary">{% translate "Support needed" %}:</span>
-              {% for label in support_labels %}<span class="badge text-bg-secondary">{{ label }}</span>{% endfor %}
-            </div>
-          {% endif %}
-        </div>
-      {% endif %}
-    {% endwith %}
-    </header>
-    <div class="detail-description">
-      <p class="mb-0">{{ idea.description|linebreaksbr }}</p>
-    </div>
-    <section class="mt-4" aria-labelledby="collaborators-heading">
-      <h2 id="collaborators-heading" class="h4">{% translate "Collaborators" %}</h2>
-      <ul class="list-unstyled mb-0">
-        {% for collaborator in idea.collaborators.all %}
-          <li class="text-break">
-            {% if user.is_authenticated and user.is_student and collaborator.is_student and collaborator.is_active %}
-              <a href="{% url 'accounts:collaborator_profile' collaborator.pk %}">{{ collaborator.name }}</a>
-            {% else %}
-              {{ collaborator.name }}
+          <h1 id="idea-title">{{ idea.title }}</h1>
+          <div class="idea-meta">
+            {% if idea.owner.name %}
+              {% if user.is_authenticated and user.is_investor and idea.owner.is_student %}
+                <a class="idea-author" href="{% url 'accounts:investor_profile' idea.owner.pk %}">{{ idea.owner.name }}</a>
+              {% else %}
+                <span class="idea-author">{{ idea.owner.name }}</span>
+              {% endif %}
+              <span aria-hidden="true">&middot;</span>
             {% endif %}
-          </li>
-        {% empty %}
-          <li class="text-muted">{% translate "No collaborators yet." %}</li>
-        {% endfor %}
-      </ul>
-    </section>
-    <div class="detail-actions">
-      <a href="{% url 'ideas:home' %}" class="btn btn-outline-secondary">{% translate "Back to ideas" %}</a>
-      {% if can_edit %}
-        <a href="{% url 'ideas:edit' idea.pk %}" class="btn btn-primary">{% translate "Edit idea" %}</a>
-      {% endif %}
-    </div>
-  </article>
-  <section class="detail-surface feedback-section" aria-labelledby="feedback-heading">
-    <header class="section-heading">
-      <h2 id="feedback-heading">{% translate "Feedback" %}</h2>
-    </header>
-
-    {% if can_submit_feedback %}
-      <form method="post" action="{% url 'ideas:feedback' idea.pk %}" class="feedback-form mb-4">
-        {% csrf_token %}
-        {% if feedback_form.non_field_errors %}
-          <div class="form-errors" role="alert">{{ feedback_form.non_field_errors }}</div>
-        {% endif %}
-        <div class="form-field">
-          <label for="{{ feedback_form.text.id_for_label }}" class="form-label">{% translate "Your feedback" %}</label>
-          {{ feedback_form.text }}
-          {% if feedback_form.text.errors %}
-            <div class="invalid-feedback">
-              {% for error in feedback_form.text.errors %}<div>{{ error }}</div>{% endfor %}
-            </div>
-          {% endif %}
+            <time datetime="{{ idea.published_at|date:'c' }}">{{ idea.published_at|date:"M j, Y" }}</time>
+          </div>
         </div>
-        <div class="form-check mb-3">
-          {{ feedback_form.is_private }}
-          <label class="form-check-label" for="{{ feedback_form.is_private.id_for_label }}">
-            {% translate "Private feedback (visible only to you and the idea owner)" %}
-          </label>
-        </div>
-        <button type="submit" class="btn btn-primary">{% translate "Submit feedback" %}</button>
-      </form>
-    {% endif %}
-
-    {% for feedback in feedback_items %}
-      <article id="feedback-{{ feedback.pk }}" class="feedback-item" aria-label="{% translate 'Feedback item' %}">
-        <div class="feedback-meta">
-          <strong>
-            {% if user.is_student and feedback.author.is_investor and feedback.author.is_active and feedback.author.investor_profile %}
-              <a class="idea-author" href="{% url 'accounts:investor_profile_detail' feedback.author_id %}">{{ feedback.author.name }}</a>
-            {% elif feedback.author %}
-              {{ feedback.author.name }}
-            {% else %}
-              {% translate "Former user" %}
-            {% endif %}
-          </strong>
-          <time datetime="{{ feedback.timestamp|date:'c' }}">{{ feedback.timestamp|date:"M j, Y" }}</time>
-          {% if feedback.is_private %}<span class="badge text-bg-warning">{% translate "Private" %}</span>{% endif %}
-          {% if feedback.status == "resolved" %}<span class="badge text-bg-success">{% translate "Resolved" %}</span>{% endif %}
-        </div>
-        <p class="feedback-text">{{ feedback.text|linebreaksbr }}</p>
-
         {% if can_edit %}
-          <form method="post" action="{% url 'ideas:feedback-status' feedback.pk %}" class="d-inline">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-sm btn-outline-secondary">
-              {% if feedback.status == "resolved" %}{% translate "Mark as normal" %}{% else %}{% translate "Mark as resolved" %}{% endif %}
-            </button>
-          </form>
-          <form method="post" action="{% url 'ideas:reply' feedback.pk %}" class="reply-form mt-3">
-            {% csrf_token %}
-            <label for="reply-{{ feedback.pk }}" class="form-label">{% translate "Reply" %}</label>
-            <textarea id="reply-{{ feedback.pk }}" name="text" class="form-control" rows="3" required>{% if reply_form and reply_form.text.value %}{{ reply_form.text.value }}{% endif %}</textarea>
-            {% if reply_form and reply_form.text.errors %}
+          <a href="{% url 'ideas:edit' idea.pk %}" class="btn btn-primary">{% translate "Edit idea" %}</a>
+        {% elif can_submit_feedback %}
+          <a href="#feedback-composer" class="btn btn-primary">{% translate "Leave feedback" %}</a>
+        {% endif %}
+      </header>
+
+      <div class="idea-overview">
+        <aside class="detail-surface project-summary" aria-labelledby="project-summary-heading">
+          <h2 id="project-summary-heading">{% translate "Project details" %}</h2>
+          {% with support_labels=idea.required_support_labels %}
+            {% if idea.development_stage or support_labels %}
+              <dl id="project-needs" class="project-needs">
+                {% if idea.development_stage %}
+                  <div id="project-development-stage">
+                    <dt>{% translate "Development stage" %}</dt>
+                    <dd><span class="badge text-bg-primary">{{ idea.get_development_stage_display }}</span></dd>
+                  </div>
+                {% endif %}
+                {% if support_labels %}
+                  <div id="project-required-support">
+                    <dt>{% translate "Support needed" %}</dt>
+                    <dd class="d-flex flex-wrap gap-2">
+                      {% for label in support_labels %}<span class="badge text-bg-secondary">{{ label }}</span>{% endfor %}
+                    </dd>
+                  </div>
+                {% endif %}
+              </dl>
+            {% endif %}
+          {% endwith %}
+          <section aria-labelledby="collaborators-heading">
+            <h3 id="collaborators-heading" class="project-fact-label">{% translate "Collaborators" %}</h3>
+            <ul class="list-unstyled mb-0 project-collaborators">
+              {% for collaborator in idea.collaborators.all %}
+                <li>
+                  {% if user.is_authenticated and user.is_student and collaborator.is_student and collaborator.is_active %}
+                    <a href="{% url 'accounts:collaborator_profile' collaborator.pk %}">{{ collaborator.name }}</a>
+                  {% else %}
+                    {{ collaborator.name }}
+                  {% endif %}
+                </li>
+              {% empty %}
+                <li class="text-body-secondary">{% translate "No collaborators yet." %}</li>
+              {% endfor %}
+            </ul>
+          </section>
+        </aside>
+
+        <section class="detail-surface idea-description" aria-labelledby="idea-description-heading">
+          <h2 id="idea-description-heading">{% translate "About this idea" %}</h2>
+          <p class="mb-0">{{ idea.description|linebreaksbr }}</p>
+        </section>
+      </div>
+    </article>
+
+    <section class="detail-surface feedback-section" aria-labelledby="feedback-heading">
+      <header class="section-heading">
+        <h2 id="feedback-heading">{% translate "Feedback" %}</h2>
+      </header>
+
+      {% if can_submit_feedback %}
+        <form id="feedback-composer" method="post" action="{% url 'ideas:feedback' idea.pk %}" class="feedback-form" tabindex="-1">
+          {% csrf_token %}
+          {% if feedback_form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ feedback_form.non_field_errors }}</div>
+          {% endif %}
+          <div class="form-field">
+            <label for="{{ feedback_form.text.id_for_label }}" class="form-label">{% translate "Your feedback" %}</label>
+            {{ feedback_form.text }}
+            {% if feedback_form.text.errors %}
               <div class="invalid-feedback">
-                {% for error in reply_form.text.errors %}<div>{{ error }}</div>{% endfor %}
+                {% for error in feedback_form.text.errors %}<div>{{ error }}</div>{% endfor %}
               </div>
             {% endif %}
-            <button type="submit" class="btn btn-outline-secondary mt-2">{% translate "Reply" %}</button>
-          </form>
-        {% endif %}
-
-        {% for reply in feedback.replies.all %}
-          <div id="reply-{{ reply.pk }}" class="feedback-reply">
-            <div class="feedback-meta">
-              <strong>{% if reply.author %}{{ reply.author.name }}{% else %}{% translate "Former user" %}{% endif %}</strong>
-              <time datetime="{{ reply.timestamp|date:'c' }}">{{ reply.timestamp|date:"M j, Y" }}</time>
-            </div>
-            <p class="feedback-text mb-0">{{ reply.text|linebreaksbr }}</p>
           </div>
+          <div class="form-check mb-3">
+            {{ feedback_form.is_private }}
+            <label class="form-check-label" for="{{ feedback_form.is_private.id_for_label }}">
+              {% translate "Private feedback (visible only to you and the idea owner)" %}
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">{% translate "Submit feedback" %}</button>
+        </form>
+      {% endif %}
+
+      <div class="feedback-thread">
+        {% for feedback in feedback_items %}
+          <article id="feedback-{{ feedback.pk }}" class="feedback-item" aria-label="{% translate 'Feedback item' %}">
+            <header class="feedback-byline">
+              {% if feedback.author %}
+                {% include "accounts/includes/avatar.html" with avatar_user=feedback.author avatar_class="profile-avatar" avatar_size=34 decorative=True only %}
+              {% endif %}
+              <div class="feedback-meta">
+                <strong>
+                  {% if user.is_student and feedback.author.is_investor and feedback.author.is_active and feedback.author.investor_profile %}
+                    <a class="idea-author" href="{% url 'accounts:investor_profile_detail' feedback.author_id %}">{{ feedback.author.name }}</a>
+                  {% elif feedback.author %}
+                    {{ feedback.author.name }}
+                  {% else %}
+                    {% translate "Former user" %}
+                  {% endif %}
+                </strong>
+                <time datetime="{{ feedback.timestamp|date:'c' }}">{{ feedback.timestamp|date:"M j, Y" }}</time>
+                {% if feedback.is_private %}<span class="feedback-status feedback-status-private">{% translate "Private" %}</span>{% endif %}
+                {% if feedback.status == "resolved" %}<span class="feedback-status feedback-status-resolved">{% translate "Resolved" %}</span>{% endif %}
+              </div>
+            </header>
+            <p class="feedback-text">{{ feedback.text|linebreaksbr }}</p>
+
+            {% if feedback.replies.all %}
+              <ol class="feedback-replies list-unstyled">
+                {% for reply in feedback.replies.all %}
+                  <li id="reply-{{ reply.pk }}" class="feedback-reply">
+                    <div class="feedback-meta">
+                      <strong>{% if reply.author %}{{ reply.author.name }}{% else %}{% translate "Former user" %}{% endif %}</strong>
+                      <time datetime="{{ reply.timestamp|date:'c' }}">{{ reply.timestamp|date:"M j, Y" }}</time>
+                    </div>
+                    <p class="feedback-text mb-0">{{ reply.text|linebreaksbr }}</p>
+                  </li>
+                {% endfor %}
+              </ol>
+            {% endif %}
+
+            {% if can_edit %}
+              <div class="feedback-controls">
+                <details class="reply-composer"{% if reply_feedback_id == feedback.pk %} open{% endif %}>
+                  <summary class="btn btn-sm btn-outline-secondary">{% translate "Reply" %}</summary>
+                  <form method="post" action="{% url 'ideas:reply' feedback.pk %}" class="reply-form">
+                    {% csrf_token %}
+                    <label for="reply-text-{{ feedback.pk }}" class="form-label">{% translate "Your reply" %}</label>
+                    <textarea id="reply-text-{{ feedback.pk }}" name="text" class="form-control" rows="3" required{% if reply_feedback_id == feedback.pk and reply_form.text.errors %} aria-invalid="true" aria-describedby="reply-error-{{ feedback.pk }}"{% endif %}>{% if reply_feedback_id == feedback.pk %}{{ reply_form.text.value|default_if_none:"" }}{% endif %}</textarea>
+                    {% if reply_feedback_id == feedback.pk and reply_form.text.errors %}
+                      <div id="reply-error-{{ feedback.pk }}" class="invalid-feedback" role="alert">
+                        {% for error in reply_form.text.errors %}<div>{{ error }}</div>{% endfor %}
+                      </div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-primary mt-2">{% translate "Send reply" %}</button>
+                  </form>
+                </details>
+                <form method="post" action="{% url 'ideas:feedback-status' feedback.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-secondary">
+                    {% if feedback.status == "resolved" %}{% translate "Mark as normal" %}{% else %}{% translate "Mark as resolved" %}{% endif %}
+                  </button>
+                </form>
+              </div>
+            {% endif %}
+          </article>
+        {% empty %}
+          <p class="feedback-empty">{% translate "No feedback yet." %}</p>
         {% endfor %}
-      </article>
-    {% empty %}
-      <div class="empty-state">
-        <h3>{% translate "No feedback yet" %}</h3>
-        <p>{% translate "There is no feedback available for this idea yet." %}</p>
       </div>
-    {% endfor %}
-  </section>
+    </section>
   </div>
 {% endblock %}

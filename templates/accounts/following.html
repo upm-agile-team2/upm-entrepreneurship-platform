@@ -6,7 +6,6 @@
 {% block content %}
   <section aria-labelledby="following-title">
     <header class="discovery-hero">
-      <p class="eyebrow">{% translate "Your network" %}</p>
       <h1 id="following-title">{% translate "Students you follow" %}</h1>
       <p class="page-intro">{% translate "Keep the students who interest you close. Revisit their profiles to explore their skills and projects." %}</p>
     </header>
@@ -17,10 +16,12 @@
           <li class="col-12 col-md-6 col-xl-4">
             <article class="card h-100 profile-card" aria-labelledby="followed-student-{{ student.pk }}">
               <div class="card-body">
-                {% include "accounts/includes/avatar.html" with avatar_user=student avatar_class="profile-avatar profile-avatar--card" avatar_size=56 only %}
-                <h2 id="followed-student-{{ student.pk }}" class="profile-card-title">
-                  <a href="{% url 'accounts:investor_profile' student.pk %}">{{ student.name }}</a>
-                </h2>
+                <div class="directory-identity">
+                  {% include "accounts/includes/avatar.html" with avatar_user=student avatar_class="profile-avatar" avatar_size=48 decorative=True only %}
+                  <h2 id="followed-student-{{ student.pk }}" class="profile-card-title mb-0">
+                    <a href="{% url 'accounts:investor_profile' student.pk %}">{{ student.name }}</a>
+                  </h2>
+                </div>
                 {% with profile=student.student_profile %}
                   <p class="profile-card-bio">
                     {% if profile.bio %}{{ profile.bio|truncatechars:160 }}{% else %}{% translate "This student is still building their profile." %}{% endif %}

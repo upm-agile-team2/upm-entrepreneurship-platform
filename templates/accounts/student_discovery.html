@@ -6,27 +6,12 @@
 {% block content %}
   <section aria-labelledby="student-discovery-title">
     <header class="discovery-hero">
-      <p class="eyebrow">{% translate "Talent meets opportunity" %}</p>
       <h1 id="student-discovery-title">{% translate "Discover students" %}</h1>
       <p class="page-intro">{% translate "Find the skills behind the ideas. Explore student profiles and discover people who share your interests." %}</p>
     </header>
 
-    <form method="get" action="{% url 'accounts:student_discovery' %}" class="discovery-filter">
-      <div class="filter-field">
-        <label for="{{ filter_form.skill.id_for_label }}" class="form-label">{{ filter_form.skill.label }}</label>
-        {{ filter_form.skill }}
-        {% if filter_form.skill.errors %}
-          <div class="invalid-feedback" role="alert">{{ filter_form.skill.errors }}</div>
-        {% endif %}
-        <p class="form-text mb-0" id="{{ filter_form.skill.auto_id }}_helptext">{{ filter_form.skill.help_text }}</p>
-      </div>
-      <div class="filter-actions">
-        <button type="submit" class="btn btn-primary">{% translate "Apply filter" %}</button>
-        {% if has_filter %}
-          <a href="{% url 'accounts:student_discovery' %}" class="btn btn-outline-secondary">{% translate "Clear filter" %}</a>
-        {% endif %}
-      </div>
-    </form>
+    {% url 'accounts:student_discovery' as filter_url %}
+    {% include "accounts/includes/discovery_filter.html" with field=filter_form.skill filter_url=filter_url has_filter=has_filter only %}
 
     <div class="section-heading">
       <h2>{% translate "Student profiles" %}</h2>
@@ -51,10 +36,12 @@
           <li class="col-12 col-md-6 col-xl-4">
             <article class="card h-100 student-discovery-card" aria-labelledby="student-{{ profile.user_id }}">
               <div class="card-body">
-                {% include "accounts/includes/avatar.html" with avatar_user=profile.user avatar_class="profile-avatar profile-avatar--card" avatar_size=56 only %}
-                <h3 id="student-{{ profile.user_id }}" class="student-discovery-name">
-                  <a href="{{ profile_url }}">{{ profile.user.name }}</a>
-                </h3>
+                <div class="directory-identity">
+                  {% include "accounts/includes/avatar.html" with avatar_user=profile.user avatar_class="profile-avatar" avatar_size=48 decorative=True only %}
+                  <h3 id="student-{{ profile.user_id }}" class="student-discovery-name mb-0">
+                    <a href="{{ profile_url }}">{{ profile.user.name }}</a>
+                  </h3>
+                </div>
                 <p class="student-discovery-bio">
                   {% if profile.bio %}{{ profile.bio|truncatechars:160 }}{% else %}{% translate "This student is still building their profile." %}{% endif %}
                 </p>
