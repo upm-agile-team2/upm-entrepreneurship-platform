@@ -112,7 +112,7 @@ Limitations: only 3 participants; the sample data has 6 investors with 2 matchin
 
 | # | Change | Evidence |
 |---|---|---|
-| 1 | Show the investor's past projects and the feedback they have given more clearly on the profile | Asked in both sessions; Q2 is the lowest score |
+| 1 | Show the investor's past projects and the feedback they have given more clearly on the profile | Raised in the joint P2/P3 response; Q2 is the lowest score |
 | 2 | Add a LinkedIn link to the investor profile (social links exist only for students, US034) | P2/P3 session |
 | 3 | After sending a message, offer a way back to the investor list and keep the active filter | P1 lost the filter when going back |
 | 4 | Show how many investors are available so students can compare more options | P1, Q4 |
