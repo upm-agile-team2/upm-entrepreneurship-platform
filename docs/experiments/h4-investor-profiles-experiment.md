@@ -56,27 +56,64 @@ Experiment story US035, prepared in T79 (#132).
 
 ## Observation sheet
 
+Sessions run on 2 December (P1) and 3 December 2026 (P2 and P3, one after the other in the same session), on the MVP with the sample data of this guide and one student account per participant. Times come from the screen recordings; the answers come from the session notes. No names or personal data were recorded.
+
 | Participant | Opened Investors | Filter used (interest) | Profiles opened | Contacted (who) | Matching investor? | Time | Help needed | Q1 | Q2 | Q3 | Q4 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P1 | | | | | | | | | | | |
-| P2 | | | | | | | | | | | |
-| P3 | | | | | | | | | | | |
-| P4 | | | | | | | | | | | |
-| P5 | | | | | | | | | | | |
+| P1 | Yes | Yes (Sustainability) | Elena Vidal, Pablo Navarro | Elena Vidal and Pablo Navarro | Yes | 3 min | None | 3 | 3 | 5 | How many investors there are, to compare and choose |
+| P2 | Yes | No (all 6 profiles) | Nadia Rahman, Pablo Navarro, Elena Vidal | Elena Vidal | Yes | 3 min | None | 5 | 4 | 5 | Past projects and feedback given by the investor; LinkedIn; a guided tour |
+| P3 | Yes | Yes (Sustainability) | Elena Vidal | Elena Vidal | Yes | 5 min | None | 5 | 4 | 5 | Past projects and feedback given by the investor; LinkedIn; a guided tour |
 
-After the last session, run `python manage.py seed_demo_investors --report` and copy its output below: it counts the students who sent a message to each sample investor, so the observation sheet can be checked against the real data.
+Q4 for P2 and P3 was answered together, so the same answer appears in both rows.
+
+**What each participant did**
+
+- **P1:** stayed about 2 minutes on the home page, then opened Investors, chose Sustainability (2 profiles), opened Elena Vidal and sent her a message with Message. Going back to the list showed all 6 investors again (the filter was lost), so P1 opened Pablo Navarro and messaged him too.
+- **P2:** went straight to Explore → Investors (under 1 minute) and looked at several profiles without the filter, also checked their own profile, Students and Chats, and sent "Hi!" to Elena Vidal from her profile.
+- **P3:** first published their own idea (Sustainability, stage Idea, looking for funding and mentoring), then opened Investors, chose Sustainability and messaged Elena Vidal from her profile.
+
+`seed_demo_investors --report` after the last session:
+
+```text
+Elena Vidal (matches the sample need): 3 student(s) sent a message
+Pablo Navarro (matches the sample need): 1 student(s) sent a message
+Irene Costa (does not match): 0 student(s) sent a message
+David Kim (does not match): 0 student(s) sent a message
+Laura Méndez (does not match): 0 student(s) sent a message
+Nadia Rahman (does not match): 0 student(s) sent a message
+Students who contacted a matching investor: 3; students who contacted any sample investor: 3.
+```
+
+The report matches the observation sheet: 4 messages from 3 students, all to matching investors.
 
 ## Results
 
 | Measure | Result |
 |---|---|
-| Participants | |
-| Contacted a matching investor | _ of _ (_%) |
-| Success criterion (≥ 20%) | Met / Not met |
-| Used the interest filter | _ of _ |
-| Average Q1 / Q2 / Q3 | |
-| `--report` output | |
+| Participants | 3 real UPM students, not part of Team 2 |
+| Contacted a matching investor | 3 of 3 (100%) |
+| Success criterion (≥ 20%) | **Met** |
+| Contacted a non-matching investor | 0 of 3 |
+| Used the Message button | 3 of 3 |
+| Used the interest filter | 2 of 3 |
+| Average time to the first message | 3.7 min, with no help |
+| Average Q1 / Q2 / Q3 | 4.3 / 3.7 / 5.0 |
+| `--report` output | See above (3 students contacted a matching investor) |
 
-**Evidence for the final report:** keep the filled observation sheet, the questionnaire answers, the `--report` output and the screenshots together in the appendix.
+**Evidence** (in [h4-evidence/](h4-evidence/)): photo of the P1 session ([p1-session-photo.jpg](h4-evidence/p1-session-photo.jpg)), the filtered investor list ([P1](h4-evidence/p1-1-investors-filtered.jpg), [P3](h4-evidence/p3-1-investors-filtered.jpg)) and the first message sent from each participant ([P1](h4-evidence/p1-2-message-to-elena.jpg), [P2](h4-evidence/p2-message-to-elena.jpg), [P3](h4-evidence/p3-2-message-to-elena.jpg)). The full recordings and the observation spreadsheet are kept by the experiment owner for the appendix of the final report.
 
-**Conclusion and changes.** Summarise what the results say about H4 and list the changes proposed for the Product Backlog under T82 (US035), showing the before and after of anything that changes in the interface.
+## Conclusion
+
+H4 is validated: every participant found and contacted an investor whose interests matched the project, using the investor profiles and the Message button, in less than 4 minutes on average and without help. "Would use it" scored 5/5 for everyone. The lowest score was Q2 (3.7/5): the profiles help to find an investor, but students want more information before deciding.
+
+Limitations: only 3 participants; the sample data has 6 investors with 2 matching, so with the filter the choice is easy; the sessions were moderated and participants knew they had to look for support; P2 and P3 took part in the same session.
+
+## Changes for the Product Backlog (T82, US035)
+
+| # | Change | Evidence |
+|---|---|---|
+| 1 | Show the investor's past projects and the feedback they have given more clearly on the profile | Raised in the joint P2/P3 response; Q2 is the lowest score |
+| 2 | Add a LinkedIn link to the investor profile (social links exist only for students, US034) | P2/P3 session |
+| 3 | After sending a message, offer a way back to the investor list and keep the active filter | P1 lost the filter when going back |
+| 4 | Show how many investors are available so students can compare more options | P1, Q4 |
+| 5 | Add a short guided tour for new users | P2/P3 session |
