@@ -32,11 +32,13 @@ class InvestorProfileForm(BootstrapFormMixin, forms.ModelForm):
         max_length=1000,
         help_text=_("Enter up to 10 interests separated by commas, for example Robotics, Clean energy."),
     )
-    field_order = ("bio", "interest_names", "experience", "past_projects", "support_offers")
+    field_order = (
+        "bio", "interest_names", "experience", "past_projects", "support_offers", "linkedin_url"
+    )
 
     class Meta:
         model = InvestorProfile
-        fields = ("bio", "experience", "past_projects", "support_offers")
+        fields = ("bio", "experience", "past_projects", "support_offers", "linkedin_url")
         widgets = {
             "bio": forms.Textarea(attrs={"rows": 3}),
             "experience": forms.Textarea(attrs={"rows": 3}),

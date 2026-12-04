@@ -9,6 +9,9 @@
     <section class="chat-main" aria-labelledby="conversation-heading">
       <header class="chat-thread-header">
         <a class="chat-back-link" href="{% url 'chat:list' %}">{% translate "All chats" %}</a>
+        {% if investor_profile_return_url %}
+          <a class="chat-back-link" href="{{ investor_profile_return_url }}">{% translate "Back to investor profile" %}</a>
+        {% endif %}
         <span class="chat-avatar chat-thread-avatar" aria-hidden="true">
           {% for participant in other_participants %}{{ participant.name|first|upper }}{% endfor %}
         </span>
@@ -39,7 +42,9 @@
         {% endfor %}
       </section>
 
-      <form method="post" class="chat-compose-form" novalidate>
+      <form method="post"
+            action="{{ request.path }}{% if chat_return_query %}?{{ chat_return_query }}{% endif %}"
+            class="chat-compose-form" novalidate>
         {% csrf_token %}
         <div class="chat-compose-field">
           <label class="visually-hidden" for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>

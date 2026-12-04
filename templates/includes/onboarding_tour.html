@@ -1,0 +1,51 @@
+{% load i18n %}
+{% blocktranslate with current="__CURRENT_STEP__" total="__TOTAL_STEPS__" asvar tour_progress_format %}Step {{ current }} of {{ total }}{% endblocktranslate %}
+<dialog class="onboarding-tour" id="onboarding-tour" data-user-id="{{ user.pk }}" data-user-role="{{ user.role }}" data-progress-format="{{ tour_progress_format }}" aria-labelledby="onboarding-tour-title">
+  <div class="onboarding-tour-content">
+    <p class="eyebrow mb-2">{% translate "Welcome to UPM ideaHub" %}</p>
+    <h2 class="h3" id="onboarding-tour-title">{% translate "A quick tour" %}</h2>
+    <p class="onboarding-tour-progress" id="onboarding-tour-progress" aria-live="polite"></p>
+
+    {% if user.is_student %}
+      <section data-tour-step data-tour-role="student" data-tour-targets="{% url 'ideas:home' %}">
+        <h3 class="h4" tabindex="-1">{% translate "Ideas" %}</h3>
+        <p>{% translate "Open Explore, then Ideas, to discover entrepreneurial projects. You can also publish and manage your own ideas." %}</p>
+        <p class="onboarding-tour-nav-hint"><strong>{% translate "Find in navigation:" %}</strong> <span data-tour-destination-list></span></p>
+      </section>
+      <section data-tour-step data-tour-role="student" data-tour-targets="{% url 'accounts:investor_discovery' %}">
+        <h3 class="h4" tabindex="-1">{% translate "Investors" %}</h3>
+        <p>{% translate "Open Explore, then Investors, to find people who may support your project." %}</p>
+        <p class="onboarding-tour-nav-hint"><strong>{% translate "Find in navigation:" %}</strong> <span data-tour-destination-list></span></p>
+      </section>
+      <section data-tour-step data-tour-role="student" data-tour-targets="{% url 'chat:list' %}">
+        <h3 class="h4" tabindex="-1">{% translate "Chats" %}</h3>
+        <p>{% translate "Open Activity, then Chats, to communicate with investors." %}</p>
+        <p class="onboarding-tour-nav-hint"><strong>{% translate "Find in navigation:" %}</strong> <span data-tour-destination-list></span></p>
+      </section>
+    {% elif user.is_investor %}
+      <section data-tour-step data-tour-role="investor" data-tour-targets="{% url 'ideas:home' %}">
+        <h3 class="h4" tabindex="-1">{% translate "Ideas" %}</h3>
+        <p>{% translate "Open Explore, then Ideas, to browse student projects." %}</p>
+        <p class="onboarding-tour-nav-hint"><strong>{% translate "Find in navigation:" %}</strong> <span data-tour-destination-list></span></p>
+      </section>
+      <section data-tour-step data-tour-role="investor" data-tour-targets="{% url 'accounts:student_discovery' %} {% url 'accounts:following' %}">
+        <h3 class="h4" tabindex="-1">{% translate "Students and Following" %}</h3>
+        <p>{% translate "Open Explore, then Students, to discover student profiles, or Following to revisit students you follow." %}</p>
+        <p class="onboarding-tour-nav-hint"><strong>{% translate "Find in navigation:" %}</strong> <span data-tour-destination-list></span></p>
+      </section>
+      <section data-tour-step data-tour-role="investor" data-tour-targets="{% url 'chat:list' %}">
+        <h3 class="h4" tabindex="-1">{% translate "Chats" %}</h3>
+        <p>{% translate "Open Activity, then Chats, to communicate with students." %}</p>
+        <p class="onboarding-tour-nav-hint"><strong>{% translate "Find in navigation:" %}</strong> <span data-tour-destination-list></span></p>
+      </section>
+    {% endif %}
+
+    <div class="onboarding-tour-actions">
+      <button class="btn btn-outline-secondary" type="button" data-tour-previous>{% translate "Previous" %}</button>
+      <button class="btn btn-link" type="button" data-tour-skip>{% translate "Skip tour" %}</button>
+      <button class="btn btn-primary" type="button" data-tour-next>{% translate "Next" %}</button>
+      <button class="btn btn-primary" type="button" data-tour-finish>{% translate "Finish tour" %}</button>
+    </div>
+    <p class="onboarding-tour-storage-note">{% translate "Tour completion is saved in this browser and is not synced to your other devices." %}</p>
+  </div>
+</dialog>

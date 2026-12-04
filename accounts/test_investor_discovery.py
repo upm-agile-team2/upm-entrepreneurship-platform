@@ -1,6 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
+from chat.models import Conversation
 from ideas.models import Feedback, Idea
 
 from .investor_profiles import InvestorInterestFilterForm, find_investor_profiles
@@ -95,6 +96,30 @@ class InvestorProfileDetailTests(TestCase):
         self.assertNotContains(response, self.investor.email)
         self.assertNotContains(response, reverse("accounts:edit_investor_profile"))
 
+    def test_linkedin_is_rendered_as_a_safe_external_link_only_when_present(self):
+        self.client.force_login(self.student)
+        self.profile.linkedin_url = "https://www.linkedin.com/in/avery-investor"
+        self.profile.save(update_fields=["linkedin_url"])
+
+        response = self.client.get(self.url)
+        self.assertContains(
+            response,
+            '<a href="https://www.linkedin.com/in/avery-investor" target="_blank" rel="noopener noreferrer">View LinkedIn profile</a>',
+        )
+
+        self.profile.linkedin_url = ""
+        self.profile.save(update_fields=["linkedin_url"])
+        self.assertNotContains(self.client.get(self.url), "View LinkedIn profile")
+
+    def test_invalid_stored_linkedin_scheme_is_not_rendered(self):
+        self.client.force_login(self.student)
+        self.profile.linkedin_url = "javascript:alert(1)"
+        self.profile.save(update_fields=["linkedin_url"])
+
+        response = self.client.get(self.url)
+        self.assertNotContains(response, "javascript:")
+        self.assertNotContains(response, "View LinkedIn profile")
+
     def test_incomplete_profile_shows_its_available_information(self):
         InvestorProfile.objects.create(user=self.other_investor, bio="Ready to mentor.")
         self.other_feedback.delete()
@@ -177,28 +202,145 @@ class InvestorDiscoveryTests(TestCase):
         url = reverse("accounts:investor_discovery")
         response = self.client.get(url, {"interest": self.clean_energy.pk})
         profile_url = reverse("accounts:investor_profile_detail", args=[self.avery.pk])
-        self.assertContains(response, f'href="{profile_url}">{self.avery.name}</a>')
+        filtered_profile_url = f"{profile_url}?interest={self.clean_energy.pk}"
+        self.assertContains(response, f'href="{filtered_profile_url}">{self.avery.name}</a>')
         self.assertNotContains(response, self.casey.name)
         self.assertNotContains(response, self.inactive.name)
         self.assertContains(response, f'value="{self.clean_energy.pk}" selected')
-        self.assertContains(self.client.get(profile_url), "Product mentoring")
+        profile = self.client.get(filtered_profile_url)
+        self.assertContains(profile, "Product mentoring")
+        self.assertContains(
+            profile,
+            f'href="{url}?interest={self.clean_energy.pk}">Back to investors</a>',
+        )
+        self.assertContains(profile, f'name="return_investor" value="{self.avery.pk}"')
+        self.assertContains(profile, f'name="interest" value="{self.clean_energy.pk}"')
+
+        unfiltered_profile = self.client.get(profile_url)
+        self.assertContains(unfiltered_profile, f'href="{url}">Back to investors</a>')
+
         self.assertContains(response, f'href="{url}">Clear filter</a>')
         unfiltered = self.client.get(url)
         self.assertContains(unfiltered, self.avery.name)
         self.assertContains(unfiltered, self.casey.name)
         self.assertNotContains(unfiltered, "Clear filter")
 
-    def test_no_matches_invalid_selection_and_empty_directory_have_distinct_states(self):
+    def test_filter_survives_profile_message_and_return_journey(self):
+        self.client.force_login(self.student)
+        discovery_url = reverse("accounts:investor_discovery")
+        filtered_discovery_url = f"{discovery_url}?interest={self.clean_energy.pk}"
+
+        discovery = self.client.get(filtered_discovery_url)
+        self.assertEqual(discovery.context["profile_count"], 1)
+        self.assertEqual(discovery.context["selected_interest"], self.clean_energy)
+        self.assertContains(discovery, self.avery.name)
+        self.assertNotContains(discovery, self.casey.name)
+
+        profile_path = reverse("accounts:investor_profile_detail", args=[self.avery.pk])
+        profile_url = f"{profile_path}?interest={self.clean_energy.pk}"
+        profile = self.client.get(profile_url)
+        self.assertContains(profile, f'href="{filtered_discovery_url}">Back to investors</a>')
+
+        start = self.client.post(
+            reverse("chat:start"),
+            {
+                "recipient": self.avery.pk,
+                "return_investor": self.avery.pk,
+                "interest": self.clean_energy.pk,
+            },
+        )
+        conversation = Conversation.objects.get(participants=self.student)
+        chat_url = (
+            f"{reverse('chat:detail', args=[conversation.pk])}?return_investor={self.avery.pk}"
+            f"&interest={self.clean_energy.pk}"
+        )
+        self.assertRedirects(start, chat_url, fetch_redirect_response=False)
+
+        chat = self.client.get(chat_url)
+        self.assertContains(chat, f'href="{profile_url}">Back to investor profile</a>')
+        self.assertContains(chat, f'action="{chat_url.replace("&", "&amp;")}"')
+
+        sent = self.client.post(chat_url, {"text": "I would like to learn more."})
+        self.assertRedirects(sent, chat_url, fetch_redirect_response=False)
+        after_message = self.client.get(chat_url)
+        self.assertContains(
+            after_message, f'href="{profile_url}">Back to investor profile</a>'
+        )
+
+        returned_profile = self.client.get(profile_url)
+        self.assertContains(
+            returned_profile,
+            f'href="{filtered_discovery_url}">Back to investors</a>',
+        )
+        restored = self.client.get(filtered_discovery_url)
+        self.assertEqual(restored.context["profile_count"], 1)
+        self.assertEqual(restored.context["selected_interest"], self.clean_energy)
+        self.assertContains(restored, "1 profile")
+        self.assertContains(restored, self.avery.name)
+        self.assertNotContains(restored, self.casey.name)
+
+    def test_invalid_or_deleted_interest_on_profile_return_falls_back_unfiltered(self):
+        self.client.force_login(self.student)
+        profile_url = reverse("accounts:investor_profile_detail", args=[self.avery.pk])
+        discovery_url = reverse("accounts:investor_discovery")
+
+        invalid = self.client.get(
+            profile_url,
+            {"interest": "not-an-id", "return_url": "https://example.com/"},
+        )
+        self.assertEqual(invalid.status_code, 200)
+        self.assertContains(invalid, f'href="{discovery_url}">Back to investors</a>')
+        self.assertNotContains(invalid, "https://example.com/")
+
+        deleted_interest = InvestorInterest.objects.create(
+            name="Temporary", normalized_name="temporary"
+        )
+        deleted_id = deleted_interest.pk
+        deleted_interest.delete()
+        deleted = self.client.get(profile_url, {"interest": str(deleted_id)})
+        self.assertEqual(deleted.status_code, 200)
+        self.assertContains(deleted, f'href="{discovery_url}">Back to investors</a>')
+
+    def test_invalid_chat_interest_falls_back_and_external_return_url_is_ignored(self):
+        self.client.force_login(self.student)
+        start = self.client.post(
+            reverse("chat:start"),
+            {
+                "recipient": self.avery.pk,
+                "return_investor": self.avery.pk,
+                "interest": "deleted-or-invalid",
+                "return_url": "https://example.com/",
+            },
+        )
+        self.assertEqual(start.status_code, 302)
+        chat_url = start["Location"]
+        self.assertIn(f"return_investor={self.avery.pk}", chat_url)
+        self.assertNotIn("interest=", chat_url)
+        self.assertNotIn("example.com", chat_url)
+
+        chat = self.client.get(chat_url)
+        profile_url = reverse("accounts:investor_profile_detail", args=[self.avery.pk])
+        self.assertContains(chat, f'href="{profile_url}">Back to investor profile</a>')
+
+    def test_no_matches_invalid_selection_falls_back_and_empty_directory_has_state(self):
         self.client.force_login(self.student)
         url = reverse("accounts:investor_discovery")
         no_matches = self.client.get(url, {"interest": self.biotech.pk})
         self.assertContains(no_matches, "No matching investor profiles")
         self.assertNotContains(no_matches, self.avery.name)
         invalid = self.client.get(url, {"interest": "bad-input"})
-        self.assertContains(invalid, "Check your interest selection")
-        self.assertContains(invalid, 'aria-describedby="id_interest_error"')
-        self.assertContains(invalid, 'id="id_interest_error"', count=1)
-        self.assertNotContains(invalid, self.avery.name)
+        self.assertEqual(invalid.context["selected_interest"], None)
+        self.assertEqual(invalid.context["profile_count"], 2)
+        self.assertContains(invalid, self.avery.name)
+        deleted_interest = InvestorInterest.objects.create(
+            name="Removed interest", normalized_name="removed interest"
+        )
+        deleted_interest_pk = deleted_interest.pk
+        deleted_interest.delete()
+        stale = self.client.get(url, {"interest": deleted_interest_pk})
+        self.assertEqual(stale.context["profile_count"], 2)
+        self.assertContains(stale, self.avery.name)
+        self.assertContains(stale, self.casey.name)
         InvestorProfile.objects.all().delete()
         self.assertContains(self.client.get(url), "No investor profiles yet")
 
@@ -214,5 +356,5 @@ class InvestorDiscoveryTests(TestCase):
             reverse("accounts:investor_discovery"), {"interest": new_interest.pk}
         )
         profile_url = reverse("accounts:investor_profile_detail", args=[self.avery.pk])
-        self.assertContains(response, f'href="{profile_url}"')
+        self.assertContains(response, f'href="{profile_url}?interest={new_interest.pk}"')
         self.assertContains(self.client.get(profile_url), "Campus food rescue")

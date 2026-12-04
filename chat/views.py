@@ -1,17 +1,76 @@
+from urllib.parse import urlencode
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, OuterRef, Prefetch, Q, Subquery
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
+
+from accounts.investor_profiles import (
+    investor_profile_url,
+    valid_investor_interest,
+)
+from accounts.models import InvestorProfile
 
 from .forms import MessageForm, StartConversationForm
 from .models import Conversation, Message
 from .services import InvalidConversationParticipants, get_or_create_conversation
 
 User = get_user_model()
+
+
+def _profile_return_context(request, conversation):
+    """Validate the student/investor context and build safe, named-route URLs."""
+    if not request.user.is_student:
+        return {}
+    try:
+        investor_id = int(request.GET.get("return_investor", ""))
+    except (TypeError, ValueError):
+        return {}
+
+    participant_ids = set(conversation.participants.values_list("pk", flat=True))
+    if investor_id not in participant_ids:
+        return {}
+
+    investor_profile = InvestorProfile.objects.filter(
+        user_id=investor_id,
+        user__is_active=True,
+        user__role=User.Role.INVESTOR,
+    ).first()
+    if investor_profile is None:
+        return {}
+
+    interest = valid_investor_interest(request.GET.get("interest", ""))
+    params = {"return_investor": investor_id}
+    if interest is not None:
+        params["interest"] = interest.pk
+    return {
+        "investor_profile_return_url": investor_profile_url(investor_id, interest),
+        "chat_return_query": urlencode(params),
+    }
+
+
+def _start_profile_return_params(request, recipient):
+    """Accept profile-origin metadata only for the actual investor recipient."""
+    if (
+        not request.user.is_student
+        or not recipient.is_investor
+        or request.POST.get("return_investor") != str(recipient.pk)
+    ):
+        return {}
+    if not InvestorProfile.objects.filter(
+        user=recipient, user__is_active=True, user__role=User.Role.INVESTOR
+    ).exists():
+        return {}
+
+    params = {"return_investor": recipient.pk}
+    interest = valid_investor_interest(request.POST.get("interest", ""))
+    if interest is not None:
+        params["interest"] = interest.pk
+    return params
 
 
 def _conversation_list(user):
@@ -70,7 +129,13 @@ def start_conversation(request):
         except InvalidConversationParticipants:
             form.add_error("recipient", _("Choose another active account."))
         else:
-            return redirect("chat:detail", conversation_id=conversation.pk)
+            return_params = _start_profile_return_params(
+                request, form.cleaned_data["recipient"]
+            )
+            url = reverse("chat:detail", args=[conversation.pk])
+            if return_params:
+                url = f"{url}?{urlencode(return_params)}"
+            return redirect(url)
 
     return render(
         request,
@@ -103,6 +168,7 @@ def conversation_detail(request, conversation_id):
     conversation.messages.filter(is_read=False).filter(
         Q(sender__isnull=True) | ~Q(sender=request.user)
     ).update(is_read=True)
+    profile_return_context = _profile_return_context(request, conversation)
     form = MessageForm(request.POST or None)
     if request.method == "POST":
         if form.is_valid():
@@ -110,7 +176,10 @@ def conversation_detail(request, conversation_id):
             message.conversation = conversation
             message.sender = request.user
             message.save()
-            return redirect("chat:detail", conversation_id=conversation.pk)
+            url = reverse("chat:detail", args=[conversation.pk])
+            if profile_return_context:
+                url = f"{url}?{profile_return_context['chat_return_query']}"
+            return redirect(url)
         form.fields["text"].widget.attrs.update(
             {"aria-invalid": "true", "aria-describedby": "id_text_error"}
         )
@@ -131,5 +200,6 @@ def conversation_detail(request, conversation_id):
             "other_participants": other_participants,
             "chat_messages": conversation.messages.all(),
             "form": form,
+            **profile_return_context,
         },
     )

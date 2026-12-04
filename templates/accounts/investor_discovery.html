@@ -36,7 +36,8 @@
                 <div class="directory-identity">
                   {% include "accounts/includes/avatar.html" with avatar_user=profile.user avatar_class="profile-avatar" avatar_size=48 decorative=True only %}
                   <h3 id="investor-{{ profile.user_id }}" class="student-discovery-name mb-0">
-                    <a class="stretched-link" href="{% url 'accounts:investor_profile_detail' profile.user_id %}">{{ profile.user.name }}</a>
+                    <a class="stretched-link"
+                       href="{% url 'accounts:investor_profile_detail' profile.user_id %}{% if selected_interest %}?interest={{ selected_interest.pk }}{% endif %}">{{ profile.user.name }}</a>
                   </h3>
                 </div>
                 {% if profile.bio %}
