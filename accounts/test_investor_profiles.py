@@ -88,6 +88,52 @@ class InvestorProfileEditorTests(TestCase):
         self.assertEqual(list(profile.interests.values_list("name", flat=True)), ["Clean energy"])
         self.assertEqual(InvestorProfile.objects.filter(user=self.investor).count(), 1)
 
+    def test_linkedin_url_is_saved_and_can_be_updated(self):
+        self.client.force_login(self.investor)
+        self.assertContains(self.client.get(self.editor), "LinkedIn profile URL")
+        self.client.post(
+            self.editor,
+            {
+                "bio": "Investor bio",
+                "interest_names": "Clean energy",
+                "linkedin_url": "https://www.linkedin.com/in/avery-investor",
+            },
+        )
+        profile = InvestorProfile.objects.get(user=self.investor)
+        self.assertEqual(profile.linkedin_url, "https://www.linkedin.com/in/avery-investor")
+
+        self.client.post(
+            self.editor,
+            {
+                "bio": "Investor bio",
+                "interest_names": "Clean energy",
+                "linkedin_url": "https://www.linkedin.com/in/avery-updated",
+            },
+        )
+        profile.refresh_from_db()
+        self.assertEqual(profile.linkedin_url, "https://www.linkedin.com/in/avery-updated")
+
+    def test_unsupported_linkedin_scheme_is_rejected_without_changing_saved_url(self):
+        profile = InvestorProfile.objects.create(
+            user=self.investor,
+            linkedin_url="https://www.linkedin.com/in/avery-investor",
+        )
+        self.client.force_login(self.investor)
+
+        response = self.client.post(
+            self.editor,
+            {
+                "bio": "Changed bio",
+                "interest_names": "Clean energy",
+                "linkedin_url": "ftp://www.linkedin.com/in/avery-investor",
+            },
+        )
+
+        self.assertContains(response, "Enter a valid URL.")
+        profile.refresh_from_db()
+        self.assertEqual(profile.linkedin_url, "https://www.linkedin.com/in/avery-investor")
+        self.assertEqual(profile.bio, "")
+
     def test_invalid_interests_leave_profile_and_tags_unchanged(self):
         profile = InvestorProfile.objects.create(user=self.investor, bio="Earlier bio")
         self.client.force_login(self.investor)
@@ -125,6 +171,7 @@ class InvestorProfileEditorTests(TestCase):
                 "past_projects": "Campus microgrid",
                 "interest_names": "Clean energy",
                 "support_offers": "Mentoring",
+                "linkedin_url": "https://www.linkedin.com/in/avery-investor",
             },
             follow=True,
         )
@@ -135,6 +182,7 @@ class InvestorProfileEditorTests(TestCase):
             "Campus microgrid",
             "Clean energy",
             "Mentoring",
+            "View LinkedIn profile",
         ):
             self.assertContains(response, value)
         self.assertContains(response, f'href="{self.editor}">Edit profile</a>')

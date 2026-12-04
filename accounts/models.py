@@ -189,6 +189,13 @@ class InvestorProfile(models.Model):
         blank=True,
     )
     support_offers = models.TextField(_("support offered"), max_length=1500, blank=True)
+    linkedin_url = models.URLField(
+        _("LinkedIn profile URL"),
+        max_length=500,
+        blank=True,
+        default="",
+        validators=[URLValidator(schemes=["http", "https"])],
+    )
 
     def clean(self):
         super().clean()

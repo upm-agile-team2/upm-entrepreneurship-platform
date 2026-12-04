@@ -20,9 +20,13 @@
           <form method="post" action="{% url 'chat:start' %}">
             {% csrf_token %}
             <input type="hidden" name="recipient" value="{{ investor.pk }}">
+            <input type="hidden" name="return_investor" value="{{ investor.pk }}">
+            {% if selected_interest %}
+              <input type="hidden" name="interest" value="{{ selected_interest.pk }}">
+            {% endif %}
             <button type="submit" class="btn btn-primary">{% translate "Message" %}</button>
           </form>
-          <a class="btn btn-outline-secondary" href="{% url 'accounts:investor_discovery' %}">{% translate "Back to investors" %}</a>
+          <a class="btn btn-outline-secondary" href="{{ discovery_return_url }}">{% translate "Back to investors" %}</a>
         </div>
       {% endif %}
     </header>
@@ -91,6 +95,14 @@
               {% endwith %}
             </div>
           </section>
+          {% if linkedin_url %}
+            <section class="card profile-section" aria-labelledby="investor-linkedin-title">
+              <div class="card-body">
+                <h2 id="investor-linkedin-title" class="h4">{% translate "LinkedIn" %}</h2>
+                <a href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">{% translate "View LinkedIn profile" %}</a>
+              </div>
+            </section>
+          {% endif %}
           <section class="card profile-section" aria-labelledby="investor-support-title">
             <div class="card-body">
               <h2 id="investor-support-title" class="h4">{% translate "Support offered" %}</h2>
